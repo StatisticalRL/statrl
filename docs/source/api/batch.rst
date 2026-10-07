@@ -28,7 +28,7 @@ Agents
    agents.BCB.BCBnaif
    agents.BABA.BABA
    agents.BABA.BABA2
-   agents._Oracle.Oracle
+   agents.Oracle.Oracle
    agents._Random.Random
 
 Environments

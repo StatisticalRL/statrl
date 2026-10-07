@@ -27,7 +27,7 @@ Agents
    agents.UCB.UCB
    agents.TS.TS
    agents.NPTS.NPTS
-   agents._Oracle.Oracle
+   agents.Oracle.Oracle
    agents._Random.Random
 
 Environments
