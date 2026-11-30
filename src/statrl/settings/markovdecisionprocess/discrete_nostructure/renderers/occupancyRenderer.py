@@ -120,8 +120,50 @@ const M={data}, H=M.horizons, $=id=>document.getElementById(id);let selected=0;
 const canvas=$('canvas'),ctx=canvas.getContext('2d');
 function color(v,max){{let x=max>0?Math.max(0,Math.min(1,v/max)):0;let r=Math.round(247-190*x),g=Math.round(249-105*x),b=Math.round(252-20*x);return `rgb(${{r}},${{g}},${{b}})`}}
 function drawMatrix(A){{let n=A.length,margin=n>45?8:35,side=canvas.width-margin*2,cell=side/n;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);let max=Math.max(...A.flat());for(let i=0;i<n;i++)for(let j=0;j<n;j++){{ctx.fillStyle=color(A[i][j],max);ctx.fillRect(margin+j*cell,margin+i*cell,Math.ceil(cell),Math.ceil(cell))}}if(n<=45){{ctx.fillStyle='#344054';ctx.font='11px system-ui';ctx.textAlign='center';for(let j=0;j<n;j++)ctx.fillText(j,margin+(j+.5)*cell,margin-9);ctx.textAlign='right';for(let i=0;i<n;i++)ctx.fillText(i,margin-8,margin+(i+.65)*cell)}}$('low').textContent='0';$('high').textContent=max.toPrecision(4);}}
-function drawDistribution(d){{let n=d.length,margin=35,side=canvas.width-margin*2,cell=side/n,max=Math.max(...d);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);for(let i=0;i<n;i++){{ctx.fillStyle=color(d[i],max);ctx.fillRect(margin+i*cell,margin,Math.ceil(cell),side*.72)}}if(n<=80){{ctx.fillStyle='#344054';ctx.font='11px system-ui';ctx.textAlign='center';for(let i=0;i<n;i++)ctx.fillText(i,margin+(i+.5)*cell,margin+side*.72+17)}}$('low').textContent='0';$('high').textContent=max.toPrecision(4);}}
+function drawDistribution(d){{
+  const n=d.length, left=66, right=24, top=34, bottom=74;
+  const plotW=canvas.width-left-right, plotH=canvas.height-top-bottom;
+  const max=d.reduce((m,v)=>Math.max(m,v),0);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+  if(!n || !Number.isFinite(max) || max<=0){{drawNoDistribution('The occupancy distribution is empty or invalid.');return;}}
+  ctx.font='12px system-ui';ctx.fillStyle='#475467';ctx.textAlign='right';
+  for(let k=0;k<=4;k++){{
+    const value=max*k/4, y=top+plotH*(1-k/4);
+    ctx.strokeStyle='#e7ebf0';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(left+plotW,y);ctx.stroke();
+    ctx.fillText(value.toPrecision(3),left-9,y+4);
+  }}
+  const slot=plotW/n, barW=Math.max(1,slot*.78);
+  for(let i=0;i<n;i++){{
+    const value=Math.max(0,d[i]), height=plotH*value/max;
+    const x=left+i*slot+(slot-barW)/2, y=top+plotH-height;
+    ctx.fillStyle=color(value,max);ctx.fillRect(x,y,barW,height);
+    if(n<=30 && height>18){{ctx.fillStyle='#263244';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText(value.toPrecision(2),x+barW/2,y-5);}}
+  }}
+  ctx.fillStyle='#475467';ctx.font='12px system-ui';ctx.textAlign='center';
+  const stride=n<=60?1:Math.ceil(n/30);
+  for(let i=0;i<n;i+=stride)ctx.fillText(String(i),left+(i+.5)*slot,top+plotH+20);
+  ctx.fillText('State',left+plotW/2,canvas.height-14);
+  ctx.save();ctx.translate(17,top+plotH/2);ctx.rotate(-Math.PI/2);ctx.fillText('Occupancy probability',0,0);ctx.restore();
+  $('low').textContent='0';$('high').textContent=max.toPrecision(4);
+}}
+function drawNoDistribution(message){{
+  ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='#475467';ctx.font='16px system-ui';ctx.textAlign='center';ctx.fillText(message,canvas.width/2,canvas.height/2);
+  $('low').textContent='';$('high').textContent='';
+}}
 function drawGrid(d){{const G=M.grid,svg=$('grid'),pad=35,cw=830/G.sizeY,ch=620/G.sizeX,cell=Math.min(cw,ch),ox=(900-cell*G.sizeY)/2,oy=(700-cell*G.sizeX)/2,max=Math.max(...d);svg.innerHTML='';for(let x=0;x<G.sizeX;x++)for(let y=0;y<G.sizeY;y++){{let s=G.cells.findIndex(c=>c[0]===x&&c[1]===y),v=G.maze[x][y],r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('x',ox+y*cell);r.setAttribute('y',oy+x*cell);r.setAttribute('width',cell);r.setAttribute('height',cell);r.setAttribute('stroke','#cbd2dc');r.setAttribute('fill',v<=0?'#252a31':v>=2?'#f4c542':s>=0?color(d[s],max):'#fff');svg.appendChild(r);if(s>=0){{let t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',ox+(y+.5)*cell);t.setAttribute('y',oy+(x+.5)*cell+4);t.setAttribute('font-size',Math.max(9,Math.min(15,cell*.22)));t.setAttribute('text-anchor','middle');t.setAttribute('fill',d[s]>max*.55?'white':'#263244');t.textContent=d[s].toPrecision(2);svg.appendChild(t)}}}}$('low').textContent='0';$('high').textContent=max.toPrecision(4);}}
-function update(){{let h=H[selected],A=M.matrices[h],d=M.distributions?M.distributions[h]:null,view=$('view').value;$('hlabel').textContent='h = '+h;$('summary').innerHTML=`<strong>h = ${{h}}</strong><br>Maximum row-sum error: ${{Math.max(...A.map(r=>Math.abs(r.reduce((a,b)=>a+b,0)-1))).toExponential(2)}}`+(d?`<br>Occupancy mass: ${{d.reduce((a,b)=>a+b,0).toPrecision(8)}}<br>Most occupied state: ${{d.indexOf(Math.max(...d))}}`:'');canvas.style.display=view==='matrix'||(view==='distribution'&&!d)?'block':'none';$('grid').style.display=view==='grid'?'block':'none';if(view==='matrix')drawMatrix(A);else if(view==='grid'&&d)drawGrid(d);else if(d)drawDistribution(d);else drawMatrix(A)}}
+function update(){{
+  let h=H[selected],A=M.matrices[h],d=M.distributions?M.distributions[h]:null,view=$('view').value;
+  $('hlabel').textContent='h = '+h;
+  $('summary').innerHTML=`<strong>h = ${{h}}</strong><br>Maximum row-sum error: ${{Math.max(...A.map(r=>Math.abs(r.reduce((a,b)=>a+b,0)-1))).toExponential(2)}}`+(d?`<br>Occupancy mass: ${{d.reduce((a,b)=>a+b,0).toPrecision(8)}}<br>Most occupied state: ${{d.indexOf(d.reduce((a,b)=>Math.max(a,b),-Infinity))}}`:'<br><span style="color:#b54708">No initial distribution was supplied to the renderer.</span>');
+  canvas.style.display=(view==='matrix'||view==='distribution'||(view==='grid'&&!d))?'block':'none';
+  $('grid').style.display=(view==='grid'&&d)?'block':'none';
+  if(view==='matrix')drawMatrix(A);
+  else if(view==='distribution'&&d)drawDistribution(d);
+  else if(view==='distribution')drawNoDistribution('No occupancy distribution available. Check env.isd or pass initial_distribution.');
+  else if(view==='grid'&&d)drawGrid(d);
+  else if(view==='grid')drawNoDistribution('GridWorld occupancy requires an initial distribution.');
+}}
 $('horizon').max=H.length-1;$('horizon').oninput=e=>{{selected=+e.target.value;update()}};$('view').onchange=update;update();
 </script></body></html>'''

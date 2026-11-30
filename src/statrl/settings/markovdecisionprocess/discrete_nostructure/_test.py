@@ -4,6 +4,11 @@ from statrl.settings.markovdecisionprocess.discrete_nostructure.agents._Oracle i
 from statrl.settings.markovdecisionprocess.discrete_nostructure.interaction import MDPInteraction
 from statrl.experiments.massiveruns import runLargeMulticoreExperiment
 
+from pathlib import Path
+from statrl.settings.markovdecisionprocess.discrete_nostructure.occupancy import (
+    policy_transition_matrix, cesaro_averages, occupancy_distributions,
+)
+from statrl.settings.markovdecisionprocess.discrete_nostructure.renderers.occupancyRenderer import OccupancyHTMLRenderer
 
 def test_render() -> None:
 
@@ -74,11 +79,6 @@ def test_massive() -> None:
     oracle = Oracle(env)
     runLargeMulticoreExperiment(env,agents,oracle, interaction,timeHorizon=1000,  nbReplicates=50)
 
-from pathlib import Path
-from statrl.settings.markovdecisionprocess.discrete_nostructure.occupancy import (
-    policy_transition_matrix, cesaro_averages, occupancy_distributions,
-)
-from statrl.settings.markovdecisionprocess.discrete_nostructure.renderers.occupancyRenderer import OccupancyHTMLRenderer
 
 def test_occupancy_render(output_dir="renderings"):
     from statrl.settings.markovdecisionprocess.discrete_nostructure.agents._Oracle import Opti_controller
