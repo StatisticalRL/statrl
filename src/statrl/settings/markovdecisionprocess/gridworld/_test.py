@@ -68,9 +68,26 @@ def test_massive() -> None:
     runLargeMulticoreExperiment(env,agents,oracle, interaction,timeHorizon=1000,  nbReplicates=50)
 
 
+from pathlib import Path
+
+from statrl.settings.markovdecisionprocess.discrete_nostructure.renderers.occupancyRenderer import OccupancyHTMLRenderer
+
+def test_gridworld_occupancy_render(output_dir="renderings"):
+    env = GridWorld(sizeX=7, sizeY=7, seed=7)
+    env.displayname = "GridWorld — Cesaro occupancy"
+    oracle = Oracle(env)
+    path = OccupancyHTMLRenderer(
+        output_dir=output_dir,
+        filename="gridworld_occupancy.html",
+    ).render(env, oracle)
+    print(f"GridWorld occupancy visualization written to: {Path(path).resolve()}")
+    return path
+
+
 if __name__ == "__main__":
     test_render()
     test_run()
     test_load()
     test_algos()
     test_massive()
+    test_gridworld_occupancy_render()
