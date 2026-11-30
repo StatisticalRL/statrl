@@ -4,7 +4,6 @@ from __future__ import annotations
 import html
 import json
 from pathlib import Path
-import os
 import numpy as np
 
 from statrl.settings.markovdecisionprocess.discrete_nostructure.occupancy import (
