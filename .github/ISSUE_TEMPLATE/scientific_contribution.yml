@@ -24,24 +24,15 @@ body:
       label: Contribution type
       description: Select the main object being proposed. Select the closest match if the proposal spans several categories.
       options:
-        - Setting / problem class
-        - Environment / simulator
-        - Algorithm
-        - Interaction / feedback protocol
-        - Benchmark / evaluation
-        - Theory / analysis
+        - An algorithm
+        - An environment 
+        - An interaction / feedback protocol
+        - A benchmark / evaluation
         - Other
     validations:
       required: true
 
-  - type: input
-    id: setting_path
-    attributes:
-      label: Suggested StatRL location
-      description: Optional proposed place in the setting tree (for example, bandits/stochastic/nonstationary).
-      placeholder: bandits/stochastic/...
-    validations:
-      required: false
+
 
   - type: input
     id: reference
@@ -50,7 +41,7 @@ body:
       description: DOI, arXiv URL, publisher URL, code repository, or bibliographic reference. Add multiple references in the description if needed.
       placeholder: https://arxiv.org/...
     validations:
-      required: false
+      required: true
 
   - type: textarea
     id: problem
@@ -65,32 +56,11 @@ body:
         - Objective and performance criterion:
       render: markdown
     validations:
-      required: true
-
-  - type: textarea
-    id: contribution
-    attributes:
-      label: Proposed contribution
-      description: Describe the specific algorithm, environment, interaction protocol, or theoretical component to add. Mention the paper's main method where applicable.
-      placeholder: Explain what should be implemented and how it works.
-      render: markdown
-    validations:
-      required: true
-
-  - type: textarea
-    id: evaluation
-    attributes:
-      label: Evaluation and validation
-      description: Suggest baselines, metrics, representative instances, or tests. It is fine to leave this incomplete.
-      placeholder: |
-        - Baselines:
-        - Metrics / theoretical guarantees:
-        - Example environments or parameter regimes:
-        - Reproducibility considerations:
-      render: markdown
-    validations:
       required: false
 
+  
+
+  
   - type: textarea
     id: relevance
     attributes:
