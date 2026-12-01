@@ -20,3 +20,4 @@ venv/
 .vscode/
 .hypothesis/
 .coverage
+coverage.xml
