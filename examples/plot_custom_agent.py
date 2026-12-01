@@ -11,10 +11,13 @@ is exactly what the shaded regions in the output figure display.
 
 Run with::
 
-    python examples/custom_agent.py
+    python examples/plot_custom_agent.py
 
-Writes a logfile and regret figures under ``results/``.
+Writes a logfile and regret figures to a temporary directory.
 """
+
+import os
+import tempfile
 
 import numpy as np
 
@@ -25,6 +28,15 @@ from statrl.settings.bandits.stochastic.anytime.agents.IMED import IMED
 from statrl.settings.bandits.stochastic.anytime.envs.parametric import BernoulliBandit
 from statrl.settings.bandits.stochastic.anytime.interaction import BanditInteraction
 from statrl.settings.utils import klBern, randmax
+
+# %%
+# A greedy agent
+# --------------
+#
+# A new agent subclasses the setting's
+# :class:`~statrl.settings.bandits.stochastic.anytime.agent.BanditAgent` and
+# implements three methods: ``reset`` clears the statistics before each run,
+# ``select_arm`` picks an arm, and ``update`` learns from the reward.
 
 
 class Greedy(BanditAgent):
@@ -74,6 +86,15 @@ class Greedy(BanditAgent):
         self.means[arm] += (reward - self.means[arm]) / self.counts[arm]
 
 
+# %%
+# Adding exploration
+# ------------------
+#
+# Epsilon-greedy keeps everything from greedy and changes only ``select_arm``.
+# It draws from ``self.np_random``, the generator that the harness seeds for
+# each replicate, so runs stay reproducible.
+
+
 class EpsilonGreedy(Greedy):
     """Greedy, but explore uniformly with probability ``epsilon``.
 
@@ -106,24 +127,29 @@ class EpsilonGreedy(Greedy):
         return randmax(self.means)
 
 
-def main():
-    env = BernoulliBandit([0.2, 0.9, 0.5])
-    nA = env.number_arms
+# %%
+# Run the comparison
+# ------------------
+#
+# IMED serves as the reference: it explores just enough to reach logarithmic
+# regret. Look at the quantile bands. Greedy's band is wide, because some runs
+# lock onto a bad arm and others do not.
 
-    runLargeMulticoreExperiment(
-        env,
-        agents=[
-            IMED(nA, kullback=klBern),
-            EpsilonGreedy(nA, epsilon=0.1),
-            Greedy(nA),
-        ],
-        oracle=Oracle(env),
-        interact=BanditInteraction(),
-        timeHorizon=2000,
-        nbReplicates=50,
-        root_folder="results/",
-    )
+env = BernoulliBandit([0.2, 0.9, 0.5])
+nA = env.number_arms
 
+output_dir = tempfile.mkdtemp(prefix="statrl_") + os.sep
 
-if __name__ == "__main__":
-    main()
+runLargeMulticoreExperiment(
+    env,
+    agents=[
+        IMED(nA, kullback=klBern),
+        EpsilonGreedy(nA, epsilon=0.1),
+        Greedy(nA),
+    ],
+    oracle=Oracle(env),
+    interact=BanditInteraction(),
+    timeHorizon=1000,
+    nbReplicates=20,
+    root_folder=output_dir,
+)

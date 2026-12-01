@@ -13,8 +13,11 @@ Run with::
 
     python examples/plot_bandit_regret.py
 
-Writes a logfile and regret figures under ``results/``.
+Writes a logfile and regret figures to a temporary directory.
 """
+
+import os
+import tempfile
 
 from statrl.experiments.massiveruns import runLargeMulticoreExperiment
 from statrl.settings.bandits.stochastic.anytime.agents._Oracle import Oracle
@@ -24,32 +27,49 @@ from statrl.settings.bandits.stochastic.anytime.envs.parametric import Bernoulli
 from statrl.settings.bandits.stochastic.anytime.interaction import BanditInteraction
 from statrl.settings.utils import klBern, klGauss
 
+# %%
+# The environment
+# ---------------
+#
+# Arm 1 is best. The gap to arm 2 is 0.4, wide enough that a good algorithm
+# finds the best arm quickly and the regret curve flattens within the horizon.
 
-def main():
-    # Arm 1 is best. The gap to arm 2 is 0.4, wide enough that a good algorithm
-    # resolves it quickly and the regret curve flattens within the horizon.
-    env = BernoulliBandit([0.2, 0.9, 0.5])
-    nA = env.number_arms
+env = BernoulliBandit([0.2, 0.9, 0.5])
+nA = env.number_arms
 
-    agents = [
-        # Two divergences on the same rewards: klBern is the matched choice for
-        # Bernoulli arms, klGauss a valid but looser one. Distinct names, or the
-        # two collide in the dump filenames and the legend.
-        IMED(nA, kullback=klBern, name="IMED-Bernoulli"),
-        IMED(nA, kullback=klGauss, name="IMED-Gaussian"),
-        Random(env),
-    ]
+# %%
+# The agents
+# ----------
+#
+# Two divergences on the same rewards: ``klBern`` is the matched choice for
+# Bernoulli arms, ``klGauss`` a valid but looser one. Each agent needs a
+# distinct name, or two agents share dump filenames and a legend entry.
+# :class:`~statrl.settings.bandits.stochastic.anytime.agents._Random.Random`
+# gives the baseline of linear regret.
 
-    runLargeMulticoreExperiment(
-        env,
-        agents=agents,
-        oracle=Oracle(env),
-        interact=BanditInteraction(),
-        timeHorizon=2000,
-        nbReplicates=50,
-        root_folder="results/",
-    )
+agents = [
+    IMED(nA, kullback=klBern, name="IMED-Bernoulli"),
+    IMED(nA, kullback=klGauss, name="IMED-Gaussian"),
+    Random(env),
+]
 
+# %%
+# Run the experiment
+# ------------------
+#
+# The oracle always plays the best arm, so its score defines zero regret. The
+# harness runs every agent ``nbReplicates`` times in parallel, then plots the
+# mean regret with quantile bands. The figure below uses a log scale on the
+# regret axis; the linear version is in the output folder.
 
-if __name__ == "__main__":
-    main()
+output_dir = tempfile.mkdtemp(prefix="statrl_") + os.sep
+
+runLargeMulticoreExperiment(
+    env,
+    agents=agents,
+    oracle=Oracle(env),
+    interact=BanditInteraction(),
+    timeHorizon=1000,
+    nbReplicates=20,
+    root_folder=output_dir,
+)
