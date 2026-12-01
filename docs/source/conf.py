@@ -2,6 +2,7 @@
 
 import os
 import sys
+import tomllib
 
 # Fallback for local builds without `pip install .`: the repo directory itself is the
 # `statrl` package, so put its PARENT on the path to make `import statrl` resolve.
@@ -11,7 +12,22 @@ sys.path.insert(0, os.path.abspath("../../.."))
 project = "statrl"
 copyright = "2026, StatisticalRL"
 author = "StatisticalRL"
-release = "0.0.1"
+# Read the version from the source tree being built, not from installed metadata:
+# a stale install elsewhere on the path would report the wrong number.
+with open(os.path.join(os.path.dirname(__file__), "../../pyproject.toml"), "rb") as f:
+    release = tomllib.load(f)["project"]["version"]
+
+# Which folder of the versioned site this build goes to: "dev" (main) or a release
+# number such as "1.260918". CI sets it; local builds default to "dev". The theme's
+# version dropdown uses it to mark the current entry of switcher.json.
+DOCS_VERSION = os.environ.get("DOCS_VERSION", "dev")
+
+# On main, pyproject.toml still holds the last release number. The theme compares
+# `version` with the stable entry of switcher.json to choose its warning banner, so
+# a dev build must not carry that number, or it would pass for the stable docs.
+if DOCS_VERSION == "dev":
+    release = "dev"
+version = release
 
 # -- General configuration ---------------------------------------------------
 extensions = [
@@ -87,6 +103,17 @@ html_theme_options = {
         },
     ],
     "navbar_align": "left",
+    # Version dropdown. One switcher.json at the site root lists every version, so
+    # adding a release updates the dropdown of all versions already online.
+    "switcher": {
+        "json_url": "https://statisticalrl.github.io/statrl/switcher.json",
+        "version_match": DOCS_VERSION,
+    },
+    "navbar_end": ["version-switcher", "theme-switcher", "navbar-icon-links"],
+    # Warn readers of dev or old versions; links to the "preferred" (stable) entry.
+    "show_version_warning_banner": True,
+    # Do not fetch json_url at build time: PR and offline builds must pass.
+    "check_switcher": False,
     "show_prev_next": True,
     "navigation_with_keys": False,
 }

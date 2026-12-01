@@ -9,7 +9,7 @@
 The Statistical Reinforcement Learning Toolkit is a research library organised as a
 taxonomy of *settings*, each with a matching environment, agent, and interaction loop.
 
-📖 **[Documentation](https://statisticalrl.github.io/statrl/)**
+📖 **[Documentation](https://statisticalrl.github.io/statrl/stable/)** (latest release) · [dev](https://statisticalrl.github.io/statrl/dev/) (main branch)
 
 ## Install
 

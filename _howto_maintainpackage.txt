@@ -3,6 +3,8 @@
 # Then (see .github/workflows/pypi.ml configuration file):
 git tag v1.260911 -m "PyPi release"
 git push origin v1.260911
+# The tag push also publishes the docs of this release (.github/workflows/docs.yml):
+# it adds https://statisticalrl.github.io/statrl/1.260911/ and updates /stable/.
 
 
 ##### EXPLANATIONS#

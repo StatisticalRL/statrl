@@ -1,26 +1,69 @@
 name: Documentation
 
+# The site keeps one folder per version on the gh-pages branch:
+#   dev/        main, rebuilt on each push to main
+#   <release>/  one per tag (v1.260918 -> 1.260918/), built once
+#   stable/     copy of the newest release
+# docs/update_site.py adds a build and refreshes switcher.json (the version dropdown).
+# To add a past release, run this workflow by hand with its tag.
+
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to build, e.g. v1.260918 (empty: build dev from the chosen branch)"
+        required: false
+        default: ""
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write # push to gh-pages
 
-# Allow one concurrent deployment; cancel in-progress runs on the same ref.
+# Runs for different refs may overlap; the publish step retries if gh-pages moved.
 concurrency:
-  group: pages
+  group: docs-${{ github.ref }}-${{ inputs.tag }}
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Choose version
+        id: version
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          if [ -n "$INPUT_TAG" ]; then
+            tag="$INPUT_TAG"
+          elif [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            tag="$GITHUB_REF_NAME"
+          else
+            tag=""
+          fi
+          if [ -n "$tag" ]; then
+            echo "ref=$tag" >> "$GITHUB_OUTPUT"
+            echo "name=${tag#v}" >> "$GITHUB_OUTPUT"
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=" >> "$GITHUB_OUTPUT"
+            echo "name=dev" >> "$GITHUB_OUTPUT"
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.version.outputs.ref }}
+
+      # update_site.py comes from the commit that triggered the run, because an
+      # old tag may predate it.
+      - uses: actions/checkout@v7
+        with:
+          path: _tools
+          sparse-checkout: docs/update_site.py
+          sparse-checkout-cone-mode: false
 
       - uses: actions/setup-python@v7
         with:
@@ -32,30 +75,65 @@ jobs:
           pip install .
           pip install -r docs/requirements.txt
 
+      # Dev builds treat warnings as errors. Release builds do not: a past tag
+      # may warn under today's Sphinx, and its sources were checked on main.
       - name: Build HTML
-        run: sphinx-build -b html -W --keep-going docs/source docs/_build/html
+        env:
+          DOCS_VERSION: ${{ steps.version.outputs.name }}
+        run: |
+          if [ "${{ steps.version.outputs.release }}" = "true" ]; then
+            sphinx-build -b html docs/source docs/_build/html
+          else
+            sphinx-build -b html -W --keep-going docs/source docs/_build/html
+          fi
 
       - name: Run documentation doctests
+        if: steps.version.outputs.release == 'false'
         run: sphinx-build -b doctest docs/source docs/_build/doctest
 
       - name: Check external links
+        if: steps.version.outputs.release == 'false'
         continue-on-error: true
         run: sphinx-build -b linkcheck docs/source docs/_build/linkcheck
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: docs/_build/html
+      # Publish releases, and dev from main only. PRs and other branches stop here.
+      - name: Publish to gh-pages
+        if: >-
+          github.event_name != 'pull_request' &&
+          (steps.version.outputs.release == 'true' || github.ref == 'refs/heads/main')
+        env:
+          VERSION: ${{ steps.version.outputs.name }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          build="$PWD/docs/_build/html"
+          script="$PWD/_tools/docs/update_site.py"
 
-  deploy:
-    # Publish only from the default branch; PRs get a build check without deploying.
-    if: github.ref == 'refs/heads/main'
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+          if git ls-remote --exit-code --heads origin gh-pages > /dev/null; then
+            git fetch --depth 1 origin gh-pages
+            git worktree add -B gh-pages "$RUNNER_TEMP/site" FETCH_HEAD
+          else
+            git worktree add --orphan -b gh-pages "$RUNNER_TEMP/site"
+          fi
+          cd "$RUNNER_TEMP/site"
+
+          # Another run may push between our fetch and our push. Then start again
+          # from the new gh-pages head; each run only owns its own folder.
+          for attempt in 1 2 3 4 5; do
+            python "$script" . "$VERSION" "$build"
+            git add --all
+            if git diff --cached --quiet; then
+              echo "No change to publish."
+              exit 0
+            fi
+            git commit --quiet -m "Docs: update $VERSION from ${GITHUB_SHA::7}"
+            if git push origin gh-pages; then
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt); retrying on the new gh-pages head."
+            git fetch --depth 1 origin gh-pages
+            git reset --hard FETCH_HEAD
+            git clean -fdx
+          done
+          echo "Could not push to gh-pages." >&2
+          exit 1
