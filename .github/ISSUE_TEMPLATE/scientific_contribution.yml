@@ -2,7 +2,7 @@
 name: Scientific Contribution
 description: Submit a scientific paper and propose an algorithm for implementation in StatRL.
 title: "[Contribution] "
-labels: ["scientific-proposal"]
+labels: ["scientific-proposal", "enhancement"]
 
 body:
   - type: markdown
