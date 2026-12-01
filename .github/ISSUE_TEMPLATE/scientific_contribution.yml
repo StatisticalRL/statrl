@@ -130,8 +130,6 @@ body:
           implementation and the setting's loading conventions.
 
         **6. Add tests and comparisons**
-        - Extend the relevant `_test.py` file, or add tests following the
-          conventions of the setting.
         - Test that the agent can be instantiated and run through the StatRL API.
         - Compare it with relevant existing agents on a small selection of
           representative environments.
@@ -152,7 +150,7 @@ body:
         - [ ] A documented Python agent implementation.
         - [ ] A Markdown file describing the algorithm and linking to the paper.
         - [ ] The corresponding `agents.yaml` entry or entries.
-        - [ ] Tests in `_test.py` (or the appropriate test location).
+        - [ ] Run tests in `_test.py` (or the appropriate test location).
         - [ ] A small reproducible comparison with relevant existing agents.
         - [ ] A concise report of execution results and remaining issues.
 
