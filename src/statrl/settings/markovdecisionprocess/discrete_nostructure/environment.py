@@ -92,13 +92,16 @@ class DiscreteMDP(Env):
         Parameters
         ----------
         seed : int, optional
-            Seed to use. ``None`` draws a fresh one.
+            Seed to use. An int fixes the generator, and later calls to
+            :meth:`reset` keep it. ``None`` draws a fresh one, and each
+            later :meth:`reset` draws a fresh one again.
 
         Returns
         -------
         list of int
             The seed actually used, in a one-element list.
         """
+        self._seeded = seed is not None
         self.np_random, seed = seeding.np_random(seed)
         return [seed]
 
@@ -108,7 +111,11 @@ class DiscreteMDP(Env):
         Parameters
         ----------
         seed : int, optional
-            Seed for the environment's generator.
+            Seed for the environment's generator. An int has the same effect
+            as :meth:`seed`. With ``None``, the generator stays as it is if
+            a seed was set. If no seed was set, the generator gets a fresh
+            seed, so deep copies of an unseeded environment (one per
+            replicate in an experiment) draw different samples.
         options : dict, optional
             Unused; accepted for :class:`gymnasium.Env` compatibility.
 
@@ -119,7 +126,11 @@ class DiscreteMDP(Env):
         info : dict
             ``{"mean": 0}``, matching the shape of what :meth:`step` returns.
         """
-        super().reset(seed=seed, options=options)
+        super().reset(seed=seed, options=options)  # reseeds only when seed is given
+        if seed is not None:
+            self._seeded = True
+        elif not self._seeded:
+            self.np_random, _ = seeding.np_random(None)
         self.s = categorical_sample(self.isd, self.np_random)
 
         self.last = (self.s,None, 0.)
