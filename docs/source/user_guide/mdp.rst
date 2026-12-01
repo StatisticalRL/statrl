@@ -120,8 +120,11 @@ environment and continues. ``horizon`` therefore counts **steps**, not episodes.
    >>> from statrl.settings.markovdecisionprocess.discrete_nostructure.agents.PSRL import PSRL
    >>> from statrl.settings.markovdecisionprocess.discrete_nostructure.agents._Oracle import Opti_swimmer
    >>> from statrl.settings.markovdecisionprocess.discrete_nostructure.interaction import MDPInteraction
+   >>> import numpy as np
    >>>
+   >>> np.random.seed(0)    # the agents draw from NumPy's global generator
    >>> env = RiverSwim(5)
+   >>> _ = env.seed(0)
    >>> interaction = MDPInteraction()
    >>> scores = interaction.run(env, PSRL(env.nS, env.nA), horizon=2000)
    >>> scores.shape

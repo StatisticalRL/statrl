@@ -120,7 +120,6 @@ class DiscreteMDP(Env):
             ``{"mean": 0}``, matching the shape of what :meth:`step` returns.
         """
         super().reset(seed=seed, options=options)
-        self.np_random, seed = seeding.np_random(seed)
         self.s = categorical_sample(self.isd, self.np_random)
 
         self.last = (self.s,None, 0.)
