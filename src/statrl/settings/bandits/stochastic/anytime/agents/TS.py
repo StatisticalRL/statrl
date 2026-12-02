@@ -8,7 +8,7 @@ class TS(BanditAgent):
     """
     Thompson Sampling for Bernoulli multi-armed bandits.
 
-    Thompson Sampling is a Bayesian algorithm that maintains a posterior
+    Thompson Sampling [1]_ is a Bayesian algorithm that maintains a posterior
     probability distribution over the mean reward of each arm. At every
     decision step, one sample is drawn from each posterior distribution,
     and the arm with the largest sampled value is selected.
@@ -35,6 +35,30 @@ class TS(BanditAgent):
         Random samples drawn from each arm's posterior distribution.
         These values constitute the Thompson indices used for arm
         selection.
+
+    Notes
+    -----
+    Agrawal and Goyal [2]_ give the first logarithmic regret bound for this
+    algorithm.
+
+    References
+    ----------
+    .. [1] Thompson, W. R. "On the likelihood that one unknown probability
+           exceeds another in view of the evidence of two samples."
+           *Biometrika*, 25(3/4):285-294, 1933.
+    .. [2] Agrawal, S. and Goyal, N. "Analysis of Thompson sampling for the
+           multi-armed bandit problem." *Proceedings of the 25th Annual
+           Conference on Learning Theory (COLT)*, PMLR 23:39.1-39.26, 2012.
+
+    Examples
+    --------
+    >>> from statrl.settings.bandits.stochastic.anytime.envs.parametric import BernoulliBandit
+    >>> from statrl.settings.bandits.stochastic.anytime.interaction import BanditInteraction
+    >>> env = BernoulliBandit([0.2, 0.9, 0.5])
+    >>> agent = TS(env.number_arms)
+    >>> scores = BanditInteraction().run(env, agent, horizon=500)
+    >>> int(agent.nbDraws.argmax())          # the agent pulls the best arm most often
+    1
     """
 
     def __init__(self, nbArms, name="TS"):

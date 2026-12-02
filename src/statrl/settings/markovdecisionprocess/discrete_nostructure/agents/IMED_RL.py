@@ -2,11 +2,8 @@
 Implementation of the IMED-RL algorithm.
 
 This module implements the **IMED-RL (Indexed Minimum Empirical Divergence for
-Reinforcement Learning)** algorithm introduced in:
-
-    Fabien Pesquerel and Odalric-Ambrym Maillard.
-    *IMED-RL: Regret Optimal Learning of Ergodic Markov Decision Processes.*
-    Advances in Neural Information Processing Systems (NeurIPS), 2022.
+Reinforcement Learning)** algorithm of Pesquerel and Maillard (NeurIPS 2022).
+See :class:`IMEDRL` for the full reference.
 
 IMED-RL is an optimistic reinforcement learning algorithm for finite,
 ergodic Markov Decision Processes (MDPs). It extends the IMED principle,
@@ -23,12 +20,6 @@ This implementation maintains empirical estimates of both the reward function
 and transition kernel, repeatedly computes the optimal bias function of the
 empirical MDP through Value Iteration, and evaluates IMED indices via a
 convex optimization problem.
-
-References
-----------
-Fabien Pesquerel and Odalric-Ambrym Maillard.
-"IMED-RL: Regret Optimal Learning of Ergodic Markov Decision Processes."
-NeurIPS 2022.
 """
 
 import numpy as np
@@ -42,7 +33,7 @@ class IMEDRL(MDPAgent):
     """
     Indexed Minimum Empirical Divergence Reinforcement Learning (IMED-RL).
 
-    IMED-RL is a model-based reinforcement learning algorithm designed for
+    IMED-RL [1]_ is a model-based reinforcement learning algorithm designed for
     finite ergodic Markov Decision Processes. The algorithm combines:
 
     * empirical estimation of rewards and transition probabilities;
@@ -148,6 +139,23 @@ class IMEDRL(MDPAgent):
 
     s : int or None
         Current state of the learner.
+
+    References
+    ----------
+    .. [1] Pesquerel, F. and Maillard, O.-A. "IMED-RL: Regret optimal
+           learning of ergodic Markov decision processes." *Advances in
+           Neural Information Processing Systems (NeurIPS)*, 35:26363-26374,
+           2022.
+
+    Examples
+    --------
+    >>> from statrl.settings.markovdecisionprocess.discrete_nostructure.envs.riverswim import RiverSwim
+    >>> from statrl.settings.markovdecisionprocess.discrete_nostructure.interaction import MDPInteraction
+    >>> env = RiverSwim(nbStates=6)
+    >>> agent = IMEDRL(env.nS, env.nA)
+    >>> scores = MDPInteraction().run(env, agent, horizon=200)
+    >>> scores.shape
+    (200,)
     """
 
     def __init__(

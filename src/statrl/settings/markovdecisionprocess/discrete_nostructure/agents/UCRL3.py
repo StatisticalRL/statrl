@@ -11,7 +11,7 @@ from statrl.settings.markovdecisionprocess.discrete_nostructure.agent import MDP
 class UCRL3Lazy(MDPAgent):
     """UCRL3 agent with lazy NOSS support updates for discrete MDPs.
 
-    Implements the UCRL3 algorithm (Bourel, Maillard, and Talebi, 2020) for
+    Implements the UCRL3 algorithm [1]_ for
     regret minimization in unknown finite communicating Markov Decision
     Processes under the average-reward criterion, together with the lazy
     support-update variant of EVI-NOSS described in Appendix D.

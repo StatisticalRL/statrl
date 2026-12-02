@@ -81,7 +81,7 @@ class IMED(BanditAgent):
     >>> env = BernoulliBandit([0.2, 0.9, 0.5])
     >>> agent = IMED(env.number_arms, kullback=klBern)
     >>> scores = BanditInteraction().run(env, agent, horizon=500)
-    >>> int(agent.nbDraws.argmax())          # the best arm is pulled most often
+    >>> int(agent.nbDraws.argmax())          # the agent pulls the best arm most often
     1
     """
 

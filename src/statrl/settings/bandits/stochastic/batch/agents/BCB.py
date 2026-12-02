@@ -1,23 +1,22 @@
+"""BCB: batched versions of B-CVTS (Baudry et al., ICML 2021).
+
+We implement the parameter choice CVaR = Expectation (alpha -> 1), which
+corresponds to Non-Parametric Thompson Sampling with a Dirichlet prior
+anchored at the upper bound B of the reward support. See :class:`BCB` for
+the full reference.
+"""
+
 from statrl.settings.bandits.stochastic.batch.agent import BatchBanditAgent
 from statrl.settings.utils import randmax
 
 import numpy as np
 
-"""
-BCB — Bounded CVaR Bandit (Gautron et al., 2024)
-=================================================
-We implement the parameter choice CVaR = Expectation (alpha -> 1), which
-corresponds to Non-Parametric Thompson Sampling with a Dirichlet prior
-anchored at the upper bound B of the reward support.
-
-References
-----------
-Gautron et al. (2024) "Bandits with Bounded CVaR Constraints".
-"""
-
 
 class BCB(BatchBanditAgent):
     """BCB with CVaR = Expectation (adapted batch version).
+
+    A batched version of B-CVTS [1]_ in the limit alpha -> 1, where the CVaR
+    equals the mean.
 
     In each batch, the arm counts are updated *sequentially* inside the batch
     (optimistic within-batch exploration), but reward histories (used for the
@@ -29,6 +28,24 @@ class BCB(BatchBanditAgent):
     bound : float
         Upper bound B of the reward support.  The Dirichlet prior is
         initialised with a single pseudo-observation at B.
+
+    References
+    ----------
+    .. [1] Baudry, D., Gautron, R., Kaufmann, E. and Maillard, O.-A.
+           "Optimal Thompson sampling strategies for support-aware CVaR
+           bandits." *Proceedings of the 38th International Conference on
+           Machine Learning (ICML)*, PMLR 139:716-726, 2021.
+
+    Examples
+    --------
+    >>> from statrl.settings.bandits.stochastic.anytime.envs.parametric import BernoulliBandit
+    >>> from statrl.settings.bandits.stochastic.batch.environment import BatchMAB
+    >>> from statrl.settings.bandits.stochastic.batch.interaction import BatchBanditInteraction
+    >>> env = BatchMAB(BernoulliBandit([0.2, 0.9, 0.5]), batchsize=[10] * 30)
+    >>> agent = BCB(3)
+    >>> scores = BatchBanditInteraction().run(env, agent, horizon=30)
+    >>> int(agent.nbDraws.argmax())          # the agent pulls the best arm most often
+    1
     """
 
     def __init__(self, nbArms, bound=1.0):
@@ -151,6 +168,8 @@ class BCB(BatchBanditAgent):
 class BCBnaif(BatchBanditAgent):
     """BCB without the optimistic within-batch count increment.
 
+    A batched version of B-CVTS [1]_ in the limit alpha -> 1.
+
     Differs from :class:`BCB` in one respect: the pull counts are left
     untouched during :meth:`batchplay` and updated only at the end of the
     batch. Equivalent to drawing ``batchsize`` i.i.d. actions from the current
@@ -168,6 +187,24 @@ class BCBnaif(BatchBanditAgent):
     See Also
     --------
     BCB : The adapted version, with the within-batch increment.
+
+    References
+    ----------
+    .. [1] Baudry, D., Gautron, R., Kaufmann, E. and Maillard, O.-A.
+           "Optimal Thompson sampling strategies for support-aware CVaR
+           bandits." *Proceedings of the 38th International Conference on
+           Machine Learning (ICML)*, PMLR 139:716-726, 2021.
+
+    Examples
+    --------
+    >>> from statrl.settings.bandits.stochastic.anytime.envs.parametric import BernoulliBandit
+    >>> from statrl.settings.bandits.stochastic.batch.environment import BatchMAB
+    >>> from statrl.settings.bandits.stochastic.batch.interaction import BatchBanditInteraction
+    >>> env = BatchMAB(BernoulliBandit([0.2, 0.9, 0.5]), batchsize=[10] * 30)
+    >>> agent = BCBnaif(3)
+    >>> scores = BatchBanditInteraction().run(env, agent, horizon=30)
+    >>> int(agent.nbDraws.argmax())          # the agent pulls the best arm most often
+    1
     """
 
     def __init__(self, nbArms, bound=1.0):

@@ -13,7 +13,9 @@ class UCB(BanditAgent):
     Upper Confidence Bound (UCB)
 
     The UCB algorithm is a classical optimism-in-the-face-of-uncertainty
-    strategy for stochastic multi-armed bandits.
+    strategy for stochastic multi-armed bandits [1]_. This version uses the
+    sub-Gaussian index of [2]_ with a confidence level δ(t) that changes
+    with time. The default schedule is δ(t) = 1/(t+1)^3.
 
     Each arm is assigned an index composed of:
         - empirical mean reward
@@ -35,6 +37,24 @@ class UCB(BanditAgent):
         Empirical mean reward per arm.
     indexes : np.ndarray
         UCB index per arm.
+
+    References
+    ----------
+    .. [1] Auer, P., Cesa-Bianchi, N. and Fischer, P. "Finite-time analysis
+           of the multiarmed bandit problem." *Machine Learning*,
+           47:235-256, 2002.
+    .. [2] Lattimore, T. and Szepesvári, C. *Bandit Algorithms*, Chapter 7.
+           Cambridge University Press, 2020.
+
+    Examples
+    --------
+    >>> from statrl.settings.bandits.stochastic.anytime.envs.parametric import BernoulliBandit
+    >>> from statrl.settings.bandits.stochastic.anytime.interaction import BanditInteraction
+    >>> env = BernoulliBandit([0.2, 0.9, 0.5])
+    >>> agent = UCB(env.number_arms)
+    >>> scores = BanditInteraction().run(env, agent, horizon=500)
+    >>> int(agent.nbDraws.argmax())          # the agent pulls the best arm most often
+    1
     """
 
     def __init__(self, nbArms, delta=None, sigma=0.5, name="UCB"):

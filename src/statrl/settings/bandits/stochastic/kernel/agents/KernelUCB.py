@@ -272,7 +272,7 @@ class KernelUCBKnownVariance(_KernelUCBBase):
     """Kernel UCB with known noise variance.
 
     This corresponds to the fixed-regularization version considered in
-    Durand, Maillard and Pineau (2018).
+    [1]_.
 
     Parameters
     ----------
@@ -304,6 +304,26 @@ class KernelUCBKnownVariance(_KernelUCBBase):
         B_t =
             sqrt(lambda) C
             + sigma sqrt(2 log(1/delta) + 2 gamma_t(lambda)).
+
+    References
+    ----------
+    .. [1] Durand, A., Maillard, O.-A. and Pineau, J. "Streaming kernel
+           regression with provably adaptive mean, variance, and
+           regularization." *Journal of Machine Learning Research*,
+           19(17):1-34, 2018.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from statrl.settings.bandits.stochastic.kernel.environment import KernelBanditEnv
+    >>> from statrl.settings.bandits.stochastic.kernel.envs.kernels import RBFKernel
+    >>> from statrl.settings.bandits.stochastic.kernel.interaction import KernelBanditInteraction
+    >>> arms = np.linspace(0, 1, 20).reshape(-1, 1)
+    >>> env = KernelBanditEnv(arm_features=arms, kernel=RBFKernel(), noise_std=0.1)
+    >>> agent = KernelUCBKnownVariance(env)
+    >>> scores = KernelBanditInteraction().run(env, agent, horizon=30)
+    >>> scores.shape
+    (30,)
     """
 
     def __init__(
@@ -356,11 +376,7 @@ class KernelUCBKnownVariance(_KernelUCBBase):
 class KernelUCBUnknownVariance(_KernelUCBBase):
     """Kernel UCB with unknown noise variance.
 
-    Adaptive version following Section 3 and Section 4 of:
-
-        Durand, Maillard and Pineau (2018),
-        "Streaming kernel regression with provably adaptive
-        mean, variance, and regularization".
+    Adaptive version following Sections 3 and 4 of [1]_.
 
     The algorithm maintains an upper and lower confidence estimate of
     the noise standard deviation and sets
@@ -398,6 +414,26 @@ class KernelUCBUnknownVariance(_KernelUCBBase):
     The paper assumes Gaussian noise for the variance-estimation
     procedure (or the corresponding second-order sub-Gaussian
     assumption).
+
+    References
+    ----------
+    .. [1] Durand, A., Maillard, O.-A. and Pineau, J. "Streaming kernel
+           regression with provably adaptive mean, variance, and
+           regularization." *Journal of Machine Learning Research*,
+           19(17):1-34, 2018.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from statrl.settings.bandits.stochastic.kernel.environment import KernelBanditEnv
+    >>> from statrl.settings.bandits.stochastic.kernel.envs.kernels import RBFKernel
+    >>> from statrl.settings.bandits.stochastic.kernel.interaction import KernelBanditInteraction
+    >>> arms = np.linspace(0, 1, 20).reshape(-1, 1)
+    >>> env = KernelBanditEnv(arm_features=arms, kernel=RBFKernel(), noise_std=0.1)
+    >>> agent = KernelUCBUnknownVariance(env)
+    >>> scores = KernelBanditInteraction().run(env, agent, horizon=30)
+    >>> scores.shape
+    (30,)
     """
 
     def __init__(
