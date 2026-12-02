@@ -12,11 +12,7 @@ posterior. The optimal policy of this sampled model is then computed
 using Value Iteration and executed until an episode stopping criterion
 is met.
 
-The implementation follows the episodic version introduced in
-
-    Osband, Russo and Van Roy,
-    "(More) Efficient Reinforcement Learning via Posterior Sampling",
-    NeurIPS 2013.
+The algorithm comes from Osband, Russo and Van Roy (NeurIPS 2013).
 
 Reward distributions are modeled by Beta posteriors, while transition
 probabilities are modeled by Dirichlet posteriors.
@@ -33,7 +29,7 @@ class PSRL(MDPAgent):
     """
     Posterior Sampling Reinforcement Learning.
 
-    PSRL is a Bayesian model-based reinforcement learning algorithm for
+    PSRL [1]_ is a Bayesian model-based reinforcement learning algorithm for
     finite Markov Decision Processes.
 
     Rather than constructing optimistic confidence sets, PSRL maintains
@@ -44,6 +40,11 @@ class PSRL(MDPAgent):
     posterior. The optimal policy of this sampled MDP is computed and
     executed until a stopping criterion triggers the beginning of a new
     episode.
+
+    Unlike the fixed-length episodes of [1]_, an episode here ends as soon
+    as the visits of a state-action pair in the current episode reach its
+    visits in all earlier episodes. This doubling rule is that of TSDE
+    [2]_.
 
     This implementation assumes
 
@@ -96,6 +97,25 @@ class PSRL(MDPAgent):
 
     p_sampled :
         Transition kernel sampled from the posterior.
+
+    References
+    ----------
+    .. [1] Osband, I., Russo, D. and Van Roy, B. "(More) efficient
+           reinforcement learning via posterior sampling." *Advances in
+           Neural Information Processing Systems (NIPS)*, 26:3003-3011, 2013.
+    .. [2] Ouyang, Y., Gagrani, M., Nayyar, A. and Jain, R. "Learning unknown
+           Markov decision processes: A Thompson sampling approach."
+           *Advances in Neural Information Processing Systems (NIPS)*, 2017.
+
+    Examples
+    --------
+    >>> from statrl.settings.markovdecisionprocess.discrete_nostructure.envs.riverswim import RiverSwim
+    >>> from statrl.settings.markovdecisionprocess.discrete_nostructure.interaction import MDPInteraction
+    >>> env = RiverSwim(nbStates=6)
+    >>> agent = PSRL(env.nS, env.nA)
+    >>> scores = MDPInteraction().run(env, agent, horizon=200)
+    >>> scores.shape
+    (200,)
     """
 
     def __init__(self, nS, nA, delta=0.05):

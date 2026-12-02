@@ -9,7 +9,8 @@ class NPTS(BanditAgent):
     Non-Parametric Thompson Sampling (NPTS)
     a.k.a. Bounded Dirichlet Sampling (BDS)
 
-    NPTS is a non-parametric Bayesian-inspired bandit algorithm that replaces
+    NPTS [1]_ is the known-bound case of the Bounded Dirichlet Sampling
+    family of [2]_. It is a non-parametric Bayesian-inspired bandit algorithm that replaces
     classical parametric posterior sampling (e.g., Beta-Bernoulli) with a
     resampling scheme over empirical reward histories.
 
@@ -33,6 +34,27 @@ class NPTS(BanditAgent):
         Full reward history per arm (including initialization with `bound`).
     playbuffer : list
         Temporary scheduling buffer used to enforce structured exploration.
+
+    References
+    ----------
+    .. [1] Riou, C. and Honda, J. "Bandit algorithms based on Thompson
+           sampling for bounded reward distributions." *Proceedings of the
+           31st International Conference on Algorithmic Learning Theory
+           (ALT)*, PMLR 117:777-826, 2020.
+    .. [2] Baudry, D., Saux, P. and Maillard, O.-A. "From optimality to
+           robustness: Dirichlet sampling strategies in stochastic bandits."
+           *Advances in Neural Information Processing Systems (NeurIPS)*, 34,
+           2021.
+
+    Examples
+    --------
+    >>> from statrl.settings.bandits.stochastic.anytime.envs.parametric import BernoulliBandit
+    >>> from statrl.settings.bandits.stochastic.anytime.interaction import BanditInteraction
+    >>> env = BernoulliBandit([0.2, 0.9, 0.5])
+    >>> agent = NPTS(env.number_arms)
+    >>> scores = BanditInteraction().run(env, agent, horizon=500)
+    >>> int(agent.nbDraws.argmax())          # the agent pulls the best arm most often
+    1
     """
 
     def __init__(self, nbArms, bound=1.0,name="NPTS"):
