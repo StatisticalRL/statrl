@@ -18,7 +18,7 @@ from statrl.settings.bandits.stochastic.bestarmidentification.interaction import
 from statrl.experiments.massiveruns import runLargeMulticoreExperiment
 
 
-from statrl.settings.bandits.stochastic.bestarmidentification.agents._Oracle import _BAIOracle
+from statrl.settings.bandits.stochastic.bestarmidentification.agents.Oracle import _BAIOracle
 
 from statrl.settings.bandits.stochastic.bestarmidentification.agents.TopTwoTS import TopTwoTS
 
