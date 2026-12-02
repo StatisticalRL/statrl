@@ -1,0 +1,6 @@
+﻿exotic\_schedule
+================
+
+.. currentmodule:: statrl.settings.bandits.stochastic.batch.envs.parametric
+
+.. autofunction:: exotic_schedule

@@ -1,0 +1,6 @@
+﻿runLargeMulticoreExperiment
+===========================
+
+.. currentmodule:: statrl.experiments.massiveruns
+
+.. autofunction:: runLargeMulticoreExperiment

@@ -1,0 +1,26 @@
+﻿BatchBanditAgent
+================
+
+.. currentmodule:: statrl.settings.bandits.stochastic.batch.agent
+
+.. autoclass:: BatchBanditAgent
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~BatchBanditAgent.__init__
+      ~BatchBanditAgent.batchplay
+      ~BatchBanditAgent.batchupdate
+      ~BatchBanditAgent.play
+      ~BatchBanditAgent.reset
+      ~BatchBanditAgent.update
+   
+   
+
+   
+   
+   

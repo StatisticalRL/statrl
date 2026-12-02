@@ -1,0 +1,24 @@
+﻿MDPAgent
+========
+
+.. currentmodule:: statrl.settings.markovdecisionprocess.discrete_nostructure.agent
+
+.. autoclass:: MDPAgent
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~MDPAgent.__init__
+      ~MDPAgent.play
+      ~MDPAgent.reset
+      ~MDPAgent.update
+   
+   
+
+   
+   
+   

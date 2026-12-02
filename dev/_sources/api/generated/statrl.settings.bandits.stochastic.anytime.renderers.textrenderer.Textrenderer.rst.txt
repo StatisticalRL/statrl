@@ -1,0 +1,24 @@
+﻿Textrenderer
+============
+
+.. currentmodule:: statrl.settings.bandits.stochastic.anytime.renderers.textrenderer
+
+.. autoclass:: Textrenderer
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~Textrenderer.__init__
+      ~Textrenderer.render
+      ~Textrenderer.start
+      ~Textrenderer.stop
+   
+   
+
+   
+   
+   

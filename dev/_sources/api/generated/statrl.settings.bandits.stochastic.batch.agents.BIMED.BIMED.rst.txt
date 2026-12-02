@@ -1,0 +1,26 @@
+﻿BIMED
+=====
+
+.. currentmodule:: statrl.settings.bandits.stochastic.batch.agents.BIMED
+
+.. autoclass:: BIMED
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~BIMED.__init__
+      ~BIMED.batchplay
+      ~BIMED.batchupdate
+      ~BIMED.play
+      ~BIMED.reset
+      ~BIMED.update
+   
+   
+
+   
+   
+   

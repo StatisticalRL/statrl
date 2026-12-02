@@ -1,0 +1,6 @@
+﻿clear\_auxiliaryfiles
+=====================
+
+.. currentmodule:: statrl.experiments.utils
+
+.. autofunction:: clear_auxiliaryfiles

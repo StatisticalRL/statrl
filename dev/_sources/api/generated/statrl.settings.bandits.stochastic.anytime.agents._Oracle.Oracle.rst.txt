@@ -1,0 +1,30 @@
+﻿Oracle
+======
+
+.. currentmodule:: statrl.settings.bandits.stochastic.anytime.agents._Oracle
+
+.. autoclass:: Oracle
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~Oracle.__init__
+      ~Oracle.reset
+      ~Oracle.select_arm
+      ~Oracle.update
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~Oracle.policy
+   
+   

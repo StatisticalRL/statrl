@@ -1,0 +1,23 @@
+﻿Agent
+=====
+
+.. currentmodule:: statrl.settings.bandits.adversarial.lipschitz.agent
+
+.. autoclass:: Agent
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~Agent.__init__
+      ~Agent.select_arm
+      ~Agent.update
+   
+   
+
+   
+   
+   

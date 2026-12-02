@@ -1,0 +1,26 @@
+﻿BCBnaif
+=======
+
+.. currentmodule:: statrl.settings.bandits.stochastic.batch.agents.BCB
+
+.. autoclass:: BCBnaif
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~BCBnaif.__init__
+      ~BCBnaif.batchplay
+      ~BCBnaif.batchupdate
+      ~BCBnaif.play
+      ~BCBnaif.reset
+      ~BCBnaif.update
+   
+   
+
+   
+   
+   

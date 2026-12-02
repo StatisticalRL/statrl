@@ -1,0 +1,6 @@
+﻿keyboard\_waitfor
+=================
+
+.. currentmodule:: statrl.settings.markovdecisionprocess.discrete_nostructure.agents.Human
+
+.. autofunction:: keyboard_waitfor

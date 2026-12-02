@@ -1,0 +1,6 @@
+﻿baba\_schedule
+==============
+
+.. currentmodule:: statrl.settings.bandits.stochastic.batch.envs.parametric
+
+.. autofunction:: baba_schedule

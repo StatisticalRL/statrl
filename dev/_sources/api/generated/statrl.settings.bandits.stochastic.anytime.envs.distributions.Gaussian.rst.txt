@@ -1,0 +1,6 @@
+﻿Gaussian
+========
+
+.. currentmodule:: statrl.settings.bandits.stochastic.anytime.envs.distributions
+
+.. autofunction:: Gaussian

@@ -1,0 +1,6 @@
+﻿categorical\_sample
+===================
+
+.. currentmodule:: statrl.settings.utils
+
+.. autofunction:: categorical_sample

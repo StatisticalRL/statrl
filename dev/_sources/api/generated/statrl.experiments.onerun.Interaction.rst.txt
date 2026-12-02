@@ -1,0 +1,29 @@
+﻿Interaction
+===========
+
+.. currentmodule:: statrl.experiments.onerun
+
+.. autoclass:: Interaction
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~Interaction.__init__
+      ~Interaction.renderrun
+      ~Interaction.run
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~Interaction.plotlabels
+   
+   

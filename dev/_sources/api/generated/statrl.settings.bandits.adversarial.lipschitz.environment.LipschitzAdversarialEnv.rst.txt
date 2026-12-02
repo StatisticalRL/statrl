@@ -1,0 +1,23 @@
+﻿LipschitzAdversarialEnv
+=======================
+
+.. currentmodule:: statrl.settings.bandits.adversarial.lipschitz.environment
+
+.. autoclass:: LipschitzAdversarialEnv
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~LipschitzAdversarialEnv.__init__
+      ~LipschitzAdversarialEnv.reset
+      ~LipschitzAdversarialEnv.step
+   
+   
+
+   
+   
+   

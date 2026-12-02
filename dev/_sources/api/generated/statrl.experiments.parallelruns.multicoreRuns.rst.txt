@@ -1,0 +1,6 @@
+﻿multicoreRuns
+=============
+
+.. currentmodule:: statrl.experiments.parallelruns
+
+.. autofunction:: multicoreRuns

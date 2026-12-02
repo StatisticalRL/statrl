@@ -1,0 +1,6 @@
+﻿randmax
+=======
+
+.. currentmodule:: statrl.settings.utils
+
+.. autofunction:: randmax

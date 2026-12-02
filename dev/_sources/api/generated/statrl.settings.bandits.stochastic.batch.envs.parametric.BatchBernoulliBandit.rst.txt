@@ -1,0 +1,46 @@
+﻿BatchBernoulliBandit
+====================
+
+.. currentmodule:: statrl.settings.bandits.stochastic.batch.envs.parametric
+
+.. autoclass:: BatchBernoulliBandit
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~BatchBernoulliBandit.__init__
+      ~BatchBernoulliBandit.close
+      ~BatchBernoulliBandit.expected_reward
+      ~BatchBernoulliBandit.get_wrapper_attr
+      ~BatchBernoulliBandit.has_wrapper_attr
+      ~BatchBernoulliBandit.render
+      ~BatchBernoulliBandit.reset
+      ~BatchBernoulliBandit.set_wrapper_attr
+      ~BatchBernoulliBandit.step
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~BatchBernoulliBandit.means
+      ~BatchBernoulliBandit.metadata
+      ~BatchBernoulliBandit.np_random
+      ~BatchBernoulliBandit.np_random_seed
+      ~BatchBernoulliBandit.number_arms
+      ~BatchBernoulliBandit.optimal_arm
+      ~BatchBernoulliBandit.optimal_mean
+      ~BatchBernoulliBandit.render_mode
+      ~BatchBernoulliBandit.spec
+      ~BatchBernoulliBandit.unwrapped
+      ~BatchBernoulliBandit.action_space
+      ~BatchBernoulliBandit.observation_space
+   
+   

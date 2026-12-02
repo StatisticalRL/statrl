@@ -1,0 +1,23 @@
+﻿Arm
+===
+
+.. currentmodule:: statrl.settings.bandits.stochastic.anytime.envs.distributions
+
+.. autoclass:: Arm
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~Arm.__init__
+      ~Arm.sample
+      ~Arm.sample_many
+   
+   
+
+   
+   
+   

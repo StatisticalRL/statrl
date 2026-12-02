@@ -1,0 +1,6 @@
+﻿plotScoreDiffs
+==============
+
+.. currentmodule:: statrl.experiments.plotruns
+
+.. autofunction:: plotScoreDiffs

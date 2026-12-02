@@ -1,0 +1,6 @@
+﻿KLinf\_threshold
+================
+
+.. currentmodule:: statrl.settings.utils
+
+.. autofunction:: KLinf_threshold

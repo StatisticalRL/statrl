@@ -1,0 +1,29 @@
+﻿MDPInteraction
+==============
+
+.. currentmodule:: statrl.settings.markovdecisionprocess.discrete_nostructure.interaction
+
+.. autoclass:: MDPInteraction
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~MDPInteraction.__init__
+      ~MDPInteraction.renderrun
+      ~MDPInteraction.run
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~MDPInteraction.plotlabels
+   
+   

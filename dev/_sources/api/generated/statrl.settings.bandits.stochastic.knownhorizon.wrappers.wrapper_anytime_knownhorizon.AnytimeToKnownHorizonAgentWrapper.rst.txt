@@ -1,0 +1,30 @@
+﻿AnytimeToKnownHorizonAgentWrapper
+=================================
+
+.. currentmodule:: statrl.settings.bandits.stochastic.knownhorizon.wrappers.wrapper_anytime_knownhorizon
+
+.. autoclass:: AnytimeToKnownHorizonAgentWrapper
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~AnytimeToKnownHorizonAgentWrapper.__init__
+      ~AnytimeToKnownHorizonAgentWrapper.reset
+      ~AnytimeToKnownHorizonAgentWrapper.select_arm
+      ~AnytimeToKnownHorizonAgentWrapper.update
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~AnytimeToKnownHorizonAgentWrapper.policy
+   
+   

@@ -1,0 +1,6 @@
+﻿computeScoreDiffs
+=================
+
+.. currentmodule:: statrl.experiments.analyzeruns
+
+.. autofunction:: computeScoreDiffs

@@ -1,0 +1,46 @@
+﻿RiverSwim
+=========
+
+.. currentmodule:: statrl.settings.markovdecisionprocess.discrete_nostructure.envs.riverswim
+
+.. autoclass:: RiverSwim
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~RiverSwim.__init__
+      ~RiverSwim.change_rendermode
+      ~RiverSwim.close
+      ~RiverSwim.expected_reward
+      ~RiverSwim.getMeanReward
+      ~RiverSwim.getTransition
+      ~RiverSwim.get_wrapper_attr
+      ~RiverSwim.has_wrapper_attr
+      ~RiverSwim.render
+      ~RiverSwim.reset
+      ~RiverSwim.seed
+      ~RiverSwim.set_wrapper_attr
+      ~RiverSwim.step
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~RiverSwim.metadata
+      ~RiverSwim.np_random
+      ~RiverSwim.np_random_seed
+      ~RiverSwim.render_mode
+      ~RiverSwim.spec
+      ~RiverSwim.unwrapped
+      ~RiverSwim.action_space
+      ~RiverSwim.observation_space
+   
+   

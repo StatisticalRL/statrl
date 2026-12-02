@@ -1,0 +1,6 @@
+﻿klPoisson
+=========
+
+.. currentmodule:: statrl.settings.utils
+
+.. autofunction:: klPoisson

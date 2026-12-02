@@ -1,0 +1,6 @@
+﻿validate\_environment\_yaml
+===========================
+
+.. currentmodule:: statrl.settings.validator
+
+.. autofunction:: validate_environment_yaml

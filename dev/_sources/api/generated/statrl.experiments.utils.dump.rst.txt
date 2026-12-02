@@ -1,0 +1,6 @@
+﻿dump
+====
+
+.. currentmodule:: statrl.experiments.utils
+
+.. autofunction:: dump

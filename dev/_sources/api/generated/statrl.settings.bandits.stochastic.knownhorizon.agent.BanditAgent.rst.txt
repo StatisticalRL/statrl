@@ -1,0 +1,24 @@
+﻿BanditAgent
+===========
+
+.. currentmodule:: statrl.settings.bandits.stochastic.knownhorizon.agent
+
+.. autoclass:: BanditAgent
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~BanditAgent.__init__
+      ~BanditAgent.reset
+      ~BanditAgent.select_arm
+      ~BanditAgent.update
+   
+   
+
+   
+   
+   

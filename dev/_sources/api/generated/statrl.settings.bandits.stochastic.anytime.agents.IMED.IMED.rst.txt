@@ -1,0 +1,24 @@
+﻿IMED
+====
+
+.. currentmodule:: statrl.settings.bandits.stochastic.anytime.agents.IMED
+
+.. autoclass:: IMED
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~IMED.__init__
+      ~IMED.reset
+      ~IMED.select_arm
+      ~IMED.update
+   
+   
+
+   
+   
+   

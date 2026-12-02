@@ -1,0 +1,24 @@
+﻿Human
+=====
+
+.. currentmodule:: statrl.settings.markovdecisionprocess.discrete_nostructure.agents.Human
+
+.. autoclass:: Human
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~Human.__init__
+      ~Human.play
+      ~Human.reset
+      ~Human.update
+   
+   
+
+   
+   
+   

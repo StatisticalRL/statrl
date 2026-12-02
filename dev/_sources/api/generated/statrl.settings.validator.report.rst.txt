@@ -1,0 +1,6 @@
+﻿report
+======
+
+.. currentmodule:: statrl.settings.validator
+
+.. autofunction:: report

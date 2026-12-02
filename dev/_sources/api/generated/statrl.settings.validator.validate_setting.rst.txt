@@ -1,0 +1,6 @@
+﻿validate\_setting
+=================
+
+.. currentmodule:: statrl.settings.validator
+
+.. autofunction:: validate_setting

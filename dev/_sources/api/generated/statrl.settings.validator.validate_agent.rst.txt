@@ -1,0 +1,6 @@
+﻿validate\_agent
+===============
+
+.. currentmodule:: statrl.settings.validator
+
+.. autofunction:: validate_agent

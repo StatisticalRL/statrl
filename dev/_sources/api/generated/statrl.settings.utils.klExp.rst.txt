@@ -1,0 +1,6 @@
+﻿klExp
+=====
+
+.. currentmodule:: statrl.settings.utils
+
+.. autofunction:: klExp

@@ -1,0 +1,6 @@
+﻿randmin
+=======
+
+.. currentmodule:: statrl.settings.utils
+
+.. autofunction:: randmin

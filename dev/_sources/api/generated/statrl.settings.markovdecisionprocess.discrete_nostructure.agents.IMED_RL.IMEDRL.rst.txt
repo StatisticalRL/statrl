@@ -1,0 +1,26 @@
+﻿IMEDRL
+======
+
+.. currentmodule:: statrl.settings.markovdecisionprocess.discrete_nostructure.agents.IMED_RL
+
+.. autoclass:: IMEDRL
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~IMEDRL.__init__
+      ~IMEDRL.multinomial_imed
+      ~IMEDRL.play
+      ~IMEDRL.reset
+      ~IMEDRL.update
+      ~IMEDRL.value_iteration
+   
+   
+
+   
+   
+   

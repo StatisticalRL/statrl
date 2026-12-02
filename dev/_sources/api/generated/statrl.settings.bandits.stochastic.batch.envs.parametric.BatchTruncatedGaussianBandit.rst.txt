@@ -1,0 +1,46 @@
+﻿BatchTruncatedGaussianBandit
+============================
+
+.. currentmodule:: statrl.settings.bandits.stochastic.batch.envs.parametric
+
+.. autoclass:: BatchTruncatedGaussianBandit
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~BatchTruncatedGaussianBandit.__init__
+      ~BatchTruncatedGaussianBandit.close
+      ~BatchTruncatedGaussianBandit.expected_reward
+      ~BatchTruncatedGaussianBandit.get_wrapper_attr
+      ~BatchTruncatedGaussianBandit.has_wrapper_attr
+      ~BatchTruncatedGaussianBandit.render
+      ~BatchTruncatedGaussianBandit.reset
+      ~BatchTruncatedGaussianBandit.set_wrapper_attr
+      ~BatchTruncatedGaussianBandit.step
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~BatchTruncatedGaussianBandit.means
+      ~BatchTruncatedGaussianBandit.metadata
+      ~BatchTruncatedGaussianBandit.np_random
+      ~BatchTruncatedGaussianBandit.np_random_seed
+      ~BatchTruncatedGaussianBandit.number_arms
+      ~BatchTruncatedGaussianBandit.optimal_arm
+      ~BatchTruncatedGaussianBandit.optimal_mean
+      ~BatchTruncatedGaussianBandit.render_mode
+      ~BatchTruncatedGaussianBandit.spec
+      ~BatchTruncatedGaussianBandit.unwrapped
+      ~BatchTruncatedGaussianBandit.action_space
+      ~BatchTruncatedGaussianBandit.observation_space
+   
+   

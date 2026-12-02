@@ -1,0 +1,6 @@
+﻿validate\_environment
+=====================
+
+.. currentmodule:: statrl.settings.validator
+
+.. autofunction:: validate_environment

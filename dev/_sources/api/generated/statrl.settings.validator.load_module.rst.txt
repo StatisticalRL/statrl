@@ -1,0 +1,6 @@
+﻿load\_module
+============
+
+.. currentmodule:: statrl.settings.validator
+
+.. autofunction:: load_module

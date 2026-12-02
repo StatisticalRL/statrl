@@ -1,0 +1,46 @@
+﻿BatchGaussianBandit
+===================
+
+.. currentmodule:: statrl.settings.bandits.stochastic.batch.envs.parametric
+
+.. autoclass:: BatchGaussianBandit
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~BatchGaussianBandit.__init__
+      ~BatchGaussianBandit.close
+      ~BatchGaussianBandit.expected_reward
+      ~BatchGaussianBandit.get_wrapper_attr
+      ~BatchGaussianBandit.has_wrapper_attr
+      ~BatchGaussianBandit.render
+      ~BatchGaussianBandit.reset
+      ~BatchGaussianBandit.set_wrapper_attr
+      ~BatchGaussianBandit.step
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~BatchGaussianBandit.means
+      ~BatchGaussianBandit.metadata
+      ~BatchGaussianBandit.np_random
+      ~BatchGaussianBandit.np_random_seed
+      ~BatchGaussianBandit.number_arms
+      ~BatchGaussianBandit.optimal_arm
+      ~BatchGaussianBandit.optimal_mean
+      ~BatchGaussianBandit.render_mode
+      ~BatchGaussianBandit.spec
+      ~BatchGaussianBandit.unwrapped
+      ~BatchGaussianBandit.action_space
+      ~BatchGaussianBandit.observation_space
+   
+   

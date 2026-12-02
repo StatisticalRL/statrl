@@ -1,0 +1,6 @@
+﻿oneRunWithDump
+==============
+
+.. currentmodule:: statrl.experiments.onerun
+
+.. autofunction:: oneRunWithDump

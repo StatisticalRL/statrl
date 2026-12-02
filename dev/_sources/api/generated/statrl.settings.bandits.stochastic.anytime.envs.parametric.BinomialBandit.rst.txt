@@ -1,0 +1,6 @@
+﻿BinomialBandit
+==============
+
+.. currentmodule:: statrl.settings.bandits.stochastic.anytime.envs.parametric
+
+.. autofunction:: BinomialBandit

@@ -1,0 +1,23 @@
+﻿ALFLearner
+==========
+
+.. currentmodule:: statrl.settings.bandits.adversarial.lipschitz.agents.ALF
+
+.. autoclass:: ALFLearner
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~ALFLearner.__init__
+      ~ALFLearner.select_arm
+      ~ALFLearner.update
+   
+   
+
+   
+   
+   

@@ -1,0 +1,29 @@
+﻿BanditInteraction
+=================
+
+.. currentmodule:: statrl.settings.bandits.stochastic.anytime.interaction
+
+.. autoclass:: BanditInteraction
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~BanditInteraction.__init__
+      ~BanditInteraction.renderrun
+      ~BanditInteraction.run
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~BanditInteraction.plotlabels
+   
+   

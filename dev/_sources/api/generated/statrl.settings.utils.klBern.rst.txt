@@ -1,0 +1,6 @@
+﻿klBern
+======
+
+.. currentmodule:: statrl.settings.utils
+
+.. autofunction:: klBern

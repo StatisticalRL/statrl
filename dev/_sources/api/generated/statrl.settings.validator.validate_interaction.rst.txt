@@ -1,0 +1,6 @@
+﻿validate\_interaction
+=====================
+
+.. currentmodule:: statrl.settings.validator
+
+.. autofunction:: validate_interaction

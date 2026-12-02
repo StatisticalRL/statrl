@@ -1,0 +1,23 @@
+﻿Dirac
+=====
+
+.. currentmodule:: statrl.settings.utils
+
+.. autoclass:: Dirac
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~Dirac.__init__
+      ~Dirac.mean
+      ~Dirac.rvs
+   
+   
+
+   
+   
+   

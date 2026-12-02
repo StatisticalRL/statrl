@@ -1,0 +1,6 @@
+﻿allmax
+======
+
+.. currentmodule:: statrl.settings.utils
+
+.. autofunction:: allmax

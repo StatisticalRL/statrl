@@ -1,0 +1,6 @@
+﻿klGauss
+=======
+
+.. currentmodule:: statrl.settings.utils
+
+.. autofunction:: klGauss

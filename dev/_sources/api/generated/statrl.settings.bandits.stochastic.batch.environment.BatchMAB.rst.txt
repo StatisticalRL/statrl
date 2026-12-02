@@ -1,0 +1,46 @@
+﻿BatchMAB
+========
+
+.. currentmodule:: statrl.settings.bandits.stochastic.batch.environment
+
+.. autoclass:: BatchMAB
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~BatchMAB.__init__
+      ~BatchMAB.close
+      ~BatchMAB.expected_reward
+      ~BatchMAB.get_wrapper_attr
+      ~BatchMAB.has_wrapper_attr
+      ~BatchMAB.render
+      ~BatchMAB.reset
+      ~BatchMAB.set_wrapper_attr
+      ~BatchMAB.step
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~BatchMAB.means
+      ~BatchMAB.metadata
+      ~BatchMAB.np_random
+      ~BatchMAB.np_random_seed
+      ~BatchMAB.number_arms
+      ~BatchMAB.optimal_arm
+      ~BatchMAB.optimal_mean
+      ~BatchMAB.render_mode
+      ~BatchMAB.spec
+      ~BatchMAB.unwrapped
+      ~BatchMAB.action_space
+      ~BatchMAB.observation_space
+   
+   

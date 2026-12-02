@@ -1,0 +1,22 @@
+﻿TruncatedExponential
+====================
+
+.. currentmodule:: statrl.settings.bandits.stochastic.anytime.envs.distributions
+
+.. autoclass:: TruncatedExponential
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~TruncatedExponential.__init__
+      ~TruncatedExponential.sample
+   
+   
+
+   
+   
+   

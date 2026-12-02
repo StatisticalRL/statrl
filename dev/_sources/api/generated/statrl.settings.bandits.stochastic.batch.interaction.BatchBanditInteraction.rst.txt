@@ -1,0 +1,29 @@
+﻿BatchBanditInteraction
+======================
+
+.. currentmodule:: statrl.settings.bandits.stochastic.batch.interaction
+
+.. autoclass:: BatchBanditInteraction
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~BatchBanditInteraction.__init__
+      ~BatchBanditInteraction.renderrun
+      ~BatchBanditInteraction.run
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~BatchBanditInteraction.plotlabels
+   
+   

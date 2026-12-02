@@ -1,0 +1,24 @@
+﻿TextRenderer
+============
+
+.. currentmodule:: statrl.settings.markovdecisionprocess.discrete_nostructure.renderers.textRenderer
+
+.. autoclass:: TextRenderer
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~TextRenderer.__init__
+      ~TextRenderer.render
+      ~TextRenderer.start
+      ~TextRenderer.stop
+   
+   
+
+   
+   
+   

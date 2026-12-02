@@ -1,0 +1,27 @@
+﻿PSRL
+====
+
+.. currentmodule:: statrl.settings.markovdecisionprocess.discrete_nostructure.agents.PSRL
+
+.. autoclass:: PSRL
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~PSRL.VI
+      ~PSRL.__init__
+      ~PSRL.new_episode
+      ~PSRL.play
+      ~PSRL.reset
+      ~PSRL.update
+      ~PSRL.updateN
+   
+   
+
+   
+   
+   

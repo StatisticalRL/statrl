@@ -1,0 +1,6 @@
+﻿make
+====
+
+.. currentmodule:: statrl.experiments.utils
+
+.. autofunction:: make

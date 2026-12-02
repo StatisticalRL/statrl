@@ -1,0 +1,6 @@
+﻿BernoulliBandit
+===============
+
+.. currentmodule:: statrl.settings.bandits.stochastic.anytime.envs.parametric
+
+.. autofunction:: BernoulliBandit

@@ -1,0 +1,46 @@
+﻿ErgodicRiverSwim
+================
+
+.. currentmodule:: statrl.settings.markovdecisionprocess.discrete_nostructure.envs.riverswim
+
+.. autoclass:: ErgodicRiverSwim
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~ErgodicRiverSwim.__init__
+      ~ErgodicRiverSwim.change_rendermode
+      ~ErgodicRiverSwim.close
+      ~ErgodicRiverSwim.expected_reward
+      ~ErgodicRiverSwim.getMeanReward
+      ~ErgodicRiverSwim.getTransition
+      ~ErgodicRiverSwim.get_wrapper_attr
+      ~ErgodicRiverSwim.has_wrapper_attr
+      ~ErgodicRiverSwim.render
+      ~ErgodicRiverSwim.reset
+      ~ErgodicRiverSwim.seed
+      ~ErgodicRiverSwim.set_wrapper_attr
+      ~ErgodicRiverSwim.step
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~ErgodicRiverSwim.metadata
+      ~ErgodicRiverSwim.np_random
+      ~ErgodicRiverSwim.np_random_seed
+      ~ErgodicRiverSwim.render_mode
+      ~ErgodicRiverSwim.spec
+      ~ErgodicRiverSwim.unwrapped
+      ~ErgodicRiverSwim.action_space
+      ~ErgodicRiverSwim.observation_space
+   
+   
