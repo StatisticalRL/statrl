@@ -40,7 +40,24 @@ extensions = [
     "sphinx.ext.doctest",       # runs the >>> blocks in the narrative pages
     "sphinx.ext.coverage",      # reports objects autodoc never rendered
     "sphinx_design",            # grid cards on the landing page
+    "sphinx_gallery.gen_gallery",  # runs examples/ and builds the gallery
 ]
+
+# -- Example gallery ----------------------------------------------------------
+# Each plot_*.py script under examples/ runs at build time; its figures go into
+# the gallery page. The backreferences feed the `minigallery` directive in the
+# autosummary templates, so every API page lists the examples that use it.
+sphinx_gallery_conf = {
+    "examples_dirs": "../../examples",
+    "gallery_dirs": "auto_examples",
+    "filename_pattern": r"/plot_",
+    "doc_module": ("statrl",),
+    "backreferences_dir": "api/generated/backreferences",
+    "reference_url": {"statrl": None},
+    "image_scrapers": ("matplotlib",),
+    "remove_config_comments": True,
+    "within_subsection_order": "FileNameSortKey",
+}
 
 autosummary_generate = True
 templates_path = ["_templates"]

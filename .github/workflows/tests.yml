@@ -39,9 +39,10 @@ jobs:
         with:
           files: coverage.xml
 
-      # The examples/ scripts are documentation too: they are included verbatim
-      # in docs/source/auto_examples.rst. 
-      - name: Check examples load
+      # The examples/ scripts are documentation too: sphinx-gallery runs them
+      # to build the gallery. Running them here as well catches a broken
+      # example without a docs build. Each takes a few seconds.
+      - name: Check examples run
         run: |
           for f in examples/*.py; do
             echo "checking $f"

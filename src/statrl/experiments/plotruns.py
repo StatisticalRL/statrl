@@ -49,8 +49,6 @@ def plotScoreDiffs(learnersName: list[str], envName: str, title, mean: list[np.n
     """
     if (logfile==''):
         logfile=sys.stdout
-    nbFigure = pl.gcf().number+1
-    pl.figure(nbFigure)
     fig, ax = pl.subplots(layout="constrained")
     textfile = root_folder+"Regrets_"
     #colors= ['black', 'blue','gray', 'green', 'red']#['black', 'purple', 'blue','cyan','yellow', 'orange', 'red', 'chocolate']

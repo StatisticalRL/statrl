@@ -38,7 +38,7 @@ regret.
       Auto-generated reference for every public module, class, and function.
 
    .. grid-item-card:: :octicon:`beaker` Examples
-      :link: auto_examples
+      :link: auto_examples/index
       :link-type: doc
 
       Runnable scripts benchmarking agents and plotting regret.
@@ -54,7 +54,7 @@ regret.
    :caption: User guide
 
    user_guide/index
-   auto_examples
+   auto_examples/index
 
 .. toctree::
    :hidden:

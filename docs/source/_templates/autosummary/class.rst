@@ -26,3 +26,6 @@
    {%- endfor %}
    {% endif %}
    {% endblock %}
+
+.. minigallery:: {{ fullname }}
+   :add-heading: Examples using ``{{ objname }}``
