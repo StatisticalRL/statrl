@@ -1,0 +1,24 @@
+﻿UCB
+===
+
+.. currentmodule:: statrl.settings.bandits.stochastic.anytime.agents.UCB
+
+.. autoclass:: UCB
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~UCB.__init__
+      ~UCB.reset
+      ~UCB.select_arm
+      ~UCB.update
+   
+   
+
+   
+   
+   

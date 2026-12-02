@@ -24,6 +24,9 @@ Agents
    :nosignatures:
 
    agents.IMED.IMED
+   agents.UCB.UCB
+   agents.TS.TS
+   agents.NPTS.NPTS
    agents._Oracle.Oracle
    agents._Random.Random
 

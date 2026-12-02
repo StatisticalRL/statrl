@@ -1,0 +1,6 @@
+﻿Matern32Kernel
+==============
+
+.. currentmodule:: statrl.settings.bandits.stochastic.kernel.envs.kernels
+
+.. autofunction:: Matern32Kernel

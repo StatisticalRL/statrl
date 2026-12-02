@@ -1,0 +1,29 @@
+﻿KernelBanditInteraction
+=======================
+
+.. currentmodule:: statrl.settings.bandits.stochastic.kernel.interaction
+
+.. autoclass:: KernelBanditInteraction
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~KernelBanditInteraction.__init__
+      ~KernelBanditInteraction.renderrun
+      ~KernelBanditInteraction.run
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~KernelBanditInteraction.plotlabels
+   
+   

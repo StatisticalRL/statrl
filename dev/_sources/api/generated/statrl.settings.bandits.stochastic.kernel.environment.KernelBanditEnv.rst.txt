@@ -1,0 +1,46 @@
+﻿KernelBanditEnv
+===============
+
+.. currentmodule:: statrl.settings.bandits.stochastic.kernel.environment
+
+.. autoclass:: KernelBanditEnv
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~KernelBanditEnv.__init__
+      ~KernelBanditEnv.close
+      ~KernelBanditEnv.expected_reward
+      ~KernelBanditEnv.get_wrapper_attr
+      ~KernelBanditEnv.has_wrapper_attr
+      ~KernelBanditEnv.render
+      ~KernelBanditEnv.reset
+      ~KernelBanditEnv.set_wrapper_attr
+      ~KernelBanditEnv.step
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~KernelBanditEnv.means
+      ~KernelBanditEnv.metadata
+      ~KernelBanditEnv.np_random
+      ~KernelBanditEnv.np_random_seed
+      ~KernelBanditEnv.number_arms
+      ~KernelBanditEnv.optimal_arm
+      ~KernelBanditEnv.optimal_mean
+      ~KernelBanditEnv.render_mode
+      ~KernelBanditEnv.spec
+      ~KernelBanditEnv.unwrapped
+      ~KernelBanditEnv.action_space
+      ~KernelBanditEnv.observation_space
+   
+   

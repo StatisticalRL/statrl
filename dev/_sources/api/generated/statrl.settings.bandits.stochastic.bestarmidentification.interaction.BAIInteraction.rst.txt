@@ -1,0 +1,29 @@
+﻿BAIInteraction
+==============
+
+.. currentmodule:: statrl.settings.bandits.stochastic.bestarmidentification.interaction
+
+.. autoclass:: BAIInteraction
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~BAIInteraction.__init__
+      ~BAIInteraction.renderrun
+      ~BAIInteraction.run
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~BAIInteraction.plotlabels
+   
+   

@@ -1,0 +1,24 @@
+﻿NPTS
+====
+
+.. currentmodule:: statrl.settings.bandits.stochastic.anytime.agents.NPTS
+
+.. autoclass:: NPTS
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~NPTS.__init__
+      ~NPTS.reset
+      ~NPTS.select_arm
+      ~NPTS.update
+   
+   
+
+   
+   
+   

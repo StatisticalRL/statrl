@@ -491,11 +491,7 @@
 <span class="sd">using Value Iteration and executed until an episode stopping criterion</span>
 <span class="sd">is met.</span>
 
-<span class="sd">The implementation follows the episodic version introduced in</span>
-
-<span class="sd">    Osband, Russo and Van Roy,</span>
-<span class="sd">    "(More) Efficient Reinforcement Learning via Posterior Sampling",</span>
-<span class="sd">    NeurIPS 2013.</span>
+<span class="sd">The algorithm comes from Osband, Russo and Van Roy (NeurIPS 2013).</span>
 
 <span class="sd">Reward distributions are modeled by Beta posteriors, while transition</span>
 <span class="sd">probabilities are modeled by Dirichlet posteriors.</span>
@@ -514,7 +510,7 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Posterior Sampling Reinforcement Learning.</span>
 
-<span class="sd">    PSRL is a Bayesian model-based reinforcement learning algorithm for</span>
+<span class="sd">    PSRL [1]_ is a Bayesian model-based reinforcement learning algorithm for</span>
 <span class="sd">    finite Markov Decision Processes.</span>
 
 <span class="sd">    Rather than constructing optimistic confidence sets, PSRL maintains</span>
@@ -525,6 +521,11 @@
 <span class="sd">    posterior. The optimal policy of this sampled MDP is computed and</span>
 <span class="sd">    executed until a stopping criterion triggers the beginning of a new</span>
 <span class="sd">    episode.</span>
+
+<span class="sd">    Unlike the fixed-length episodes of [1]_, an episode here ends as soon</span>
+<span class="sd">    as the visits of a state-action pair in the current episode reach its</span>
+<span class="sd">    visits in all earlier episodes. This doubling rule is that of TSDE</span>
+<span class="sd">    [2]_.</span>
 
 <span class="sd">    This implementation assumes</span>
 
@@ -577,6 +578,25 @@
 
 <span class="sd">    p_sampled :</span>
 <span class="sd">        Transition kernel sampled from the posterior.</span>
+
+<span class="sd">    References</span>
+<span class="sd">    ----------</span>
+<span class="sd">    .. [1] Osband, I., Russo, D. and Van Roy, B. "(More) efficient</span>
+<span class="sd">           reinforcement learning via posterior sampling." *Advances in</span>
+<span class="sd">           Neural Information Processing Systems (NIPS)*, 26:3003-3011, 2013.</span>
+<span class="sd">    .. [2] Ouyang, Y., Gagrani, M., Nayyar, A. and Jain, R. "Learning unknown</span>
+<span class="sd">           Markov decision processes: A Thompson sampling approach."</span>
+<span class="sd">           *Advances in Neural Information Processing Systems (NIPS)*, 2017.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from statrl.settings.markovdecisionprocess.discrete_nostructure.envs.riverswim import RiverSwim</span>
+<span class="sd">    &gt;&gt;&gt; from statrl.settings.markovdecisionprocess.discrete_nostructure.interaction import MDPInteraction</span>
+<span class="sd">    &gt;&gt;&gt; env = RiverSwim(nbStates=6)</span>
+<span class="sd">    &gt;&gt;&gt; agent = PSRL(env.nS, env.nA)</span>
+<span class="sd">    &gt;&gt;&gt; scores = MDPInteraction().run(env, agent, horizon=200)</span>
+<span class="sd">    &gt;&gt;&gt; scores.shape</span>
+<span class="sd">    (200,)</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nS</span><span class="p">,</span> <span class="n">nA</span><span class="p">,</span> <span class="n">delta</span><span class="o">=</span><span class="mf">0.05</span><span class="p">):</span>

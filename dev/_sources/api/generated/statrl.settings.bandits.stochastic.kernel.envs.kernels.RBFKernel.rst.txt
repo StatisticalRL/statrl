@@ -1,0 +1,6 @@
+﻿RBFKernel
+=========
+
+.. currentmodule:: statrl.settings.bandits.stochastic.kernel.envs.kernels
+
+.. autofunction:: RBFKernel

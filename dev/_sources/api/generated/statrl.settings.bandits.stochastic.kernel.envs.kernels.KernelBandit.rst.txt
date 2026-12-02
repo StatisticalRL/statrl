@@ -1,0 +1,6 @@
+﻿KernelBandit
+============
+
+.. currentmodule:: statrl.settings.bandits.stochastic.kernel.envs.kernels
+
+.. autofunction:: KernelBandit

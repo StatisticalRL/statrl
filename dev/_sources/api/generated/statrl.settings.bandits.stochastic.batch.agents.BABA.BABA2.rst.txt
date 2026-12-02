@@ -1,0 +1,26 @@
+﻿BABA2
+=====
+
+.. currentmodule:: statrl.settings.bandits.stochastic.batch.agents.BABA
+
+.. autoclass:: BABA2
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~BABA2.__init__
+      ~BABA2.batchplay
+      ~BABA2.batchupdate
+      ~BABA2.play
+      ~BABA2.reset
+      ~BABA2.update
+   
+   
+
+   
+   
+   

@@ -560,6 +560,17 @@
 <span class="sd">    .. [1] Honda, J. and Takemura, A. "Non-asymptotic analysis of a new bandit</span>
 <span class="sd">           algorithm for semi-bounded rewards." *Journal of Machine Learning</span>
 <span class="sd">           Research*, 16(113):3721-3756, 2015.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from statrl.settings.bandits.stochastic.anytime.envs.parametric import BernoulliBandit</span>
+<span class="sd">    &gt;&gt;&gt; from statrl.settings.bandits.stochastic.batch.environment import BatchMAB</span>
+<span class="sd">    &gt;&gt;&gt; from statrl.settings.bandits.stochastic.batch.interaction import BatchBanditInteraction</span>
+<span class="sd">    &gt;&gt;&gt; env = BatchMAB(BernoulliBandit([0.2, 0.9, 0.5]), batchsize=[10] * 30)</span>
+<span class="sd">    &gt;&gt;&gt; agent = BIMED(env.number_arms)</span>
+<span class="sd">    &gt;&gt;&gt; scores = BatchBanditInteraction().run(env, agent, horizon=30)</span>
+<span class="sd">    &gt;&gt;&gt; int(agent.nbDraws.argmax())          # the agent pulls the best arm most often</span>
+<span class="sd">    1</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nbArms</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>

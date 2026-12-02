@@ -1,0 +1,24 @@
+﻿TS
+==
+
+.. currentmodule:: statrl.settings.bandits.stochastic.anytime.agents.TS
+
+.. autoclass:: TS
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~TS.__init__
+      ~TS.reset
+      ~TS.select_arm
+      ~TS.update
+   
+   
+
+   
+   
+   

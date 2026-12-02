@@ -1,0 +1,6 @@
+﻿Matern52Kernel
+==============
+
+.. currentmodule:: statrl.settings.bandits.stochastic.kernel.envs.kernels
+
+.. autofunction:: Matern52Kernel

@@ -531,6 +531,21 @@
 <span class="sd">    .. [1] Maillard, O.-A. and Munos, R. "Online learning in adversarial</span>
 <span class="sd">           Lipschitz environments." *European Conference on Machine Learning</span>
 <span class="sd">           and Knowledge Discovery in Databases*, 305-320, 2010.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from gymnasium.spaces import Box</span>
+<span class="sd">    &gt;&gt;&gt; from statrl.settings.bandits.adversarial.lipschitz.environment import LipschitzAdversarialEnv</span>
+<span class="sd">    &gt;&gt;&gt; from statrl.settings.bandits.adversarial.lipschitz.interaction import run_lipschitz_online_learning</span>
+<span class="sd">    &gt;&gt;&gt; space = Box(low=0.0, high=1.0, shape=(1,))</span>
+<span class="sd">    &gt;&gt;&gt; def reward_at(t):</span>
+<span class="sd">    ...     return lambda x: 1.0 - abs(float(x[0]) - 0.7)</span>
+<span class="sd">    &gt;&gt;&gt; env = LipschitzAdversarialEnv(space, reward_at, horizon=100)</span>
+<span class="sd">    &gt;&gt;&gt; agent = ALFLearner(space, epsilon=0.1, eta=1.0, horizon=100)</span>
+<span class="sd">    &gt;&gt;&gt; agent.n_actions                         # max(2, int(1 / epsilon)) points per dimension</span>
+<span class="sd">    10</span>
+<span class="sd">    &gt;&gt;&gt; run_lipschitz_online_learning(env, agent).shape</span>
+<span class="sd">    (100,)</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>

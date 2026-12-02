@@ -581,6 +581,19 @@
 <span class="sd">    .. [1] Jin, T., Tang, J., Xu, P., Huang, K., Xiao, X. and Gu, Q.</span>
 <span class="sd">           "Almost optimal anytime algorithm for batched multi-armed bandits."</span>
 <span class="sd">           *International Conference on Machine Learning (ICML)*, 2021.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from statrl.settings.bandits.stochastic.anytime.envs.parametric import BernoulliBandit</span>
+<span class="sd">    &gt;&gt;&gt; from statrl.settings.bandits.stochastic.batch.environment import BatchMAB</span>
+<span class="sd">    &gt;&gt;&gt; from statrl.settings.bandits.stochastic.batch.interaction import BatchBanditInteraction</span>
+<span class="sd">    &gt;&gt;&gt; from statrl.settings.bandits.stochastic.batch.agents.baba_schedule import compute_baba_grid</span>
+<span class="sd">    &gt;&gt;&gt; sizes, phases, epochs, epoch_I = compute_baba_grid(2000, 3)</span>
+<span class="sd">    &gt;&gt;&gt; env = BatchMAB(BernoulliBandit([0.2, 0.9, 0.5]), batchsize=sizes)</span>
+<span class="sd">    &gt;&gt;&gt; agent = BABA(3, phase_labels=phases, epoch_ids=epochs, epoch_I=epoch_I)</span>
+<span class="sd">    &gt;&gt;&gt; scores = BatchBanditInteraction().run(env, agent, horizon=len(sizes))</span>
+<span class="sd">    &gt;&gt;&gt; round(float(scores[-1]) / sum(sizes), 1)   # mean reward per pull, near the best mean</span>
+<span class="sd">    0.9</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nbArms</span><span class="p">,</span> <span class="n">horizon</span><span class="o">=</span><span class="mi">100_000</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
@@ -862,6 +875,8 @@
 
 
 
+<div class="viewcode-block" id="BABA2">
+<a class="viewcode-back" href="../../../../../../../api/generated/statrl.settings.bandits.stochastic.batch.agents.BABA.BABA2.html#statrl.settings.bandits.stochastic.batch.agents.BABA.BABA2">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BABA2</span><span class="p">(</span><span class="n">BatchBanditAgent</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Batched Anytime Bandit Algorithm</span>
 
@@ -910,6 +925,19 @@
 <span class="sd">    .. [1] Jin, T., Tang, J., Xu, P., Huang, K., Xiao, X. and Gu, Q.</span>
 <span class="sd">           "Almost optimal anytime algorithm for batched multi-armed bandits."</span>
 <span class="sd">           *International Conference on Machine Learning (ICML)*, 2021.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from statrl.settings.bandits.stochastic.anytime.envs.parametric import BernoulliBandit</span>
+<span class="sd">    &gt;&gt;&gt; from statrl.settings.bandits.stochastic.batch.environment import BatchMAB</span>
+<span class="sd">    &gt;&gt;&gt; from statrl.settings.bandits.stochastic.batch.interaction import BatchBanditInteraction</span>
+<span class="sd">    &gt;&gt;&gt; from statrl.settings.bandits.stochastic.batch.agents.baba_schedule import compute_baba_grid</span>
+<span class="sd">    &gt;&gt;&gt; sizes, phases, epochs, epoch_I = compute_baba_grid(2000, 3)</span>
+<span class="sd">    &gt;&gt;&gt; env = BatchMAB(BernoulliBandit([0.2, 0.9, 0.5]), batchsize=sizes)</span>
+<span class="sd">    &gt;&gt;&gt; agent = BABA2(3, phase_labels=phases, epoch_ids=epochs, epoch_I=epoch_I)</span>
+<span class="sd">    &gt;&gt;&gt; scores = BatchBanditInteraction().run(env, agent, horizon=len(sizes))</span>
+<span class="sd">    &gt;&gt;&gt; round(float(scores[-1]) / sum(sizes), 1)   # mean reward per pull, near the best mean</span>
+<span class="sd">    0.9</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nbArms</span><span class="p">,</span> <span class="n">horizon</span><span class="o">=</span><span class="mi">100_000</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
@@ -959,6 +987,8 @@
     <span class="c1"># reset</span>
     <span class="c1"># ------------------------------------------------------------------</span>
 
+<div class="viewcode-block" id="BABA2.reset">
+<a class="viewcode-back" href="../../../../../../../api/generated/statrl.settings.bandits.stochastic.batch.agents.BABA.BABA2.html#statrl.settings.bandits.stochastic.batch.agents.BABA.BABA2.reset">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Clear every statistic and rewind to the first round of the schedule.</span>
 
@@ -986,12 +1016,15 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_counts_p1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nbArms</span><span class="p">)</span>   <span class="c1"># arm counts after phase 1</span>
 
         <span class="c1"># Empirical mean of a1_r after phase 2</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_mean_a1_p2</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_mean_a1_p2</span> <span class="o">=</span> <span class="mf">0.0</span></div>
+
 
     <span class="c1"># ------------------------------------------------------------------</span>
     <span class="c1"># batchplay — decide which arms to pull this round</span>
     <span class="c1"># ------------------------------------------------------------------</span>
 
+<div class="viewcode-block" id="BABA2.batchplay">
+<a class="viewcode-back" href="../../../../../../../api/generated/statrl.settings.bandits.stochastic.batch.agents.BABA.BABA2.html#statrl.settings.bandits.stochastic.batch.agents.BABA.BABA2.batchplay">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">batchplay</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">B</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Commit a batch, dispatching on the current round's phase.</span>
 
@@ -1018,7 +1051,8 @@
         <span class="k">elif</span> <span class="n">phase</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_play4</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">Ir</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_play5</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_play5</span><span class="p">(</span><span class="n">B</span><span class="p">)</span></div>
+
 
     <span class="c1"># ---- Phase 1: UNIFORMEXPLORATION ------------------------------------</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_play1</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">Ir</span><span class="p">):</span>
@@ -1105,6 +1139,8 @@
     <span class="c1"># batchupdate — update statistics and advance phase-specific state</span>
     <span class="c1"># ------------------------------------------------------------------</span>
 
+<div class="viewcode-block" id="BABA2.batchupdate">
+<a class="viewcode-back" href="../../../../../../../api/generated/statrl.settings.bandits.stochastic.batch.agents.BABA.BABA2.html#statrl.settings.bandits.stochastic.batch.agents.BABA.BABA2.batchupdate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">batchupdate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">batcharm</span><span class="p">,</span> <span class="n">batchreward</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Fold in the batch's rewards, then advance the phase state machine.</span>
 
@@ -1175,7 +1211,9 @@
 
         <span class="c1"># phase 5: no state change; cr carries over to next epoch</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_round</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_round</span> <span class="o">+=</span> <span class="mi">1</span></div>
+</div>
+
 </pre></div>
 
                 </article>

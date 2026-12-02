@@ -1,0 +1,24 @@
+﻿KernelBanditAgent
+=================
+
+.. currentmodule:: statrl.settings.bandits.stochastic.kernel.agent
+
+.. autoclass:: KernelBanditAgent
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~KernelBanditAgent.__init__
+      ~KernelBanditAgent.reset
+      ~KernelBanditAgent.select_arm
+      ~KernelBanditAgent.update
+   
+   
+
+   
+   
+   

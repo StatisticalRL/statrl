@@ -1,0 +1,26 @@
+﻿TopTwoTS
+========
+
+.. currentmodule:: statrl.settings.bandits.stochastic.bestarmidentification.agents.TopTwoTS
+
+.. autoclass:: TopTwoTS
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~TopTwoTS.__init__
+      ~TopTwoTS.is_done
+      ~TopTwoTS.recommend_arm
+      ~TopTwoTS.reset
+      ~TopTwoTS.select_arm
+      ~TopTwoTS.update
+   
+   
+
+   
+   
+   

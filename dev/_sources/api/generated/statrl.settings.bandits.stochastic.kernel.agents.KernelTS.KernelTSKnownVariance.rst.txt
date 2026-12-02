@@ -1,0 +1,24 @@
+﻿KernelTSKnownVariance
+=====================
+
+.. currentmodule:: statrl.settings.bandits.stochastic.kernel.agents.KernelTS
+
+.. autoclass:: KernelTSKnownVariance
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~KernelTSKnownVariance.__init__
+      ~KernelTSKnownVariance.reset
+      ~KernelTSKnownVariance.select_arm
+      ~KernelTSKnownVariance.update
+   
+   
+
+   
+   
+   

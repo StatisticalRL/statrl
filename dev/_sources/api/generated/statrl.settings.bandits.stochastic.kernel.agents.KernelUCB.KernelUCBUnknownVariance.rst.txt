@@ -1,0 +1,24 @@
+﻿KernelUCBUnknownVariance
+========================
+
+.. currentmodule:: statrl.settings.bandits.stochastic.kernel.agents.KernelUCB
+
+.. autoclass:: KernelUCBUnknownVariance
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~KernelUCBUnknownVariance.__init__
+      ~KernelUCBUnknownVariance.reset
+      ~KernelUCBUnknownVariance.select_arm
+      ~KernelUCBUnknownVariance.update
+   
+   
+
+   
+   
+   

@@ -1,0 +1,26 @@
+﻿BAIBanditAgent
+==============
+
+.. currentmodule:: statrl.settings.bandits.stochastic.bestarmidentification.agent
+
+.. autoclass:: BAIBanditAgent
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~BAIBanditAgent.__init__
+      ~BAIBanditAgent.is_done
+      ~BAIBanditAgent.recommend_arm
+      ~BAIBanditAgent.reset
+      ~BAIBanditAgent.select_arm
+      ~BAIBanditAgent.update
+   
+   
+
+   
+   
+   

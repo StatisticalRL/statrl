@@ -1,0 +1,24 @@
+﻿UCRL3Lazy
+=========
+
+.. currentmodule:: statrl.settings.markovdecisionprocess.discrete_nostructure.agents.UCRL3
+
+.. autoclass:: UCRL3Lazy
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~UCRL3Lazy.__init__
+      ~UCRL3Lazy.play
+      ~UCRL3Lazy.reset
+      ~UCRL3Lazy.update
+   
+   
+
+   
+   
+   
