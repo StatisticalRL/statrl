@@ -21,6 +21,10 @@ REQUIRED_FILES = [
     "environment.py",
     "interaction.py",
     "_test.py",
+    "agents/Oracle.py",
+    "agents/Random.py",
+    "agents/agents.yaml",
+    "envs/environments.yaml"
 ]
 
 REQUIRED_DIRS = [
