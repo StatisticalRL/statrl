@@ -286,9 +286,9 @@ def validate_setting(setting_dir):
     print("=" * 60)
 
     if all(results):
-        print("SETTING VALID")
+        print("✓ SETTING VALID")
     else:
-        print("SETTING INVALID")
+        print("✗ SETTING INVALID")
 
     return all(results)
 
@@ -309,4 +309,11 @@ if __name__ == "__main__":
 
     #validate_setting(sys.argv[1])
 
+    validate_setting("bandits/adversarial/lipschitz")
     validate_setting("bandits/stochastic/anytime")
+    validate_setting("bandits/stochastic/batch")
+    validate_setting("bandits/stochastic/bestarmidentification")
+    validate_setting("bandits/stochastic/kernel")
+    validate_setting("bandits/stochastic/knownhorizon")
+    validate_setting("markovdecisionprocess/discrete_nostructure")
+    validate_setting("markovdecisionprocess/gridworld")
