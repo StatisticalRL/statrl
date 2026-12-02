@@ -203,10 +203,10 @@ body:
         - [ ] Scientific analysis identifying the algorithm and its assumptions.
         - [ ] Identification of the existing StatRL setting, or a proposal
               for a new one.
-        - [ ] Documented Python agent implementation.
+        - [ ] Documented Python agent implementation in agents/[Name of Agent].py file
         - [ ] Markdown documentation describing the algorithm and citing
-              the paper.
-        - [ ] Corresponding agents.yaml entry or entries.
+              the paper in agents/[Name of Agent].md
+        - [ ] Corresponding agents.yaml entry or entries (offering different parameter configurations)
         - [ ] Update tests in _test.py or the appropriate test location.
         - [ ] Reproducible comparisons with relevant existing agents.
         - [ ] A concise report of execution results and remaining issues.
