@@ -50,6 +50,21 @@ class ALFLearner(Agent):
     .. [1] Maillard, O.-A. and Munos, R. "Online learning in adversarial
            Lipschitz environments." *European Conference on Machine Learning
            and Knowledge Discovery in Databases*, 305-320, 2010.
+
+    Examples
+    --------
+    >>> from gymnasium.spaces import Box
+    >>> from statrl.settings.bandits.adversarial.lipschitz.environment import LipschitzAdversarialEnv
+    >>> from statrl.settings.bandits.adversarial.lipschitz.interaction import run_lipschitz_online_learning
+    >>> space = Box(low=0.0, high=1.0, shape=(1,))
+    >>> def reward_at(t):
+    ...     return lambda x: 1.0 - abs(float(x[0]) - 0.7)
+    >>> env = LipschitzAdversarialEnv(space, reward_at, horizon=100)
+    >>> agent = ALFLearner(space, epsilon=0.1, eta=1.0, horizon=100)
+    >>> agent.n_actions                         # max(2, int(1 / epsilon)) points per dimension
+    10
+    >>> run_lipschitz_online_learning(env, agent).shape
+    (100,)
     """
 
     def __init__(

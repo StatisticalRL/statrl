@@ -6,3 +6,5 @@ Stochastic bandits
 
    stochastic_anytime
    stochastic_knownhorizon
+   stochastic_bestarmidentification
+   stochastic_kernel

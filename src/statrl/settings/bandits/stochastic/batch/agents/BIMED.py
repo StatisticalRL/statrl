@@ -79,6 +79,17 @@ class BIMED(BatchBanditAgent):
     .. [1] Honda, J. and Takemura, A. "Non-asymptotic analysis of a new bandit
            algorithm for semi-bounded rewards." *Journal of Machine Learning
            Research*, 16(113):3721-3756, 2015.
+
+    Examples
+    --------
+    >>> from statrl.settings.bandits.stochastic.anytime.envs.parametric import BernoulliBandit
+    >>> from statrl.settings.bandits.stochastic.batch.environment import BatchMAB
+    >>> from statrl.settings.bandits.stochastic.batch.interaction import BatchBanditInteraction
+    >>> env = BatchMAB(BernoulliBandit([0.2, 0.9, 0.5]), batchsize=[10] * 30)
+    >>> agent = BIMED(env.number_arms)
+    >>> scores = BatchBanditInteraction().run(env, agent, horizon=30)
+    >>> int(agent.nbDraws.argmax())          # the agent pulls the best arm most often
+    1
     """
 
     def __init__(self, nbArms, bound=1.0, **kwargs):

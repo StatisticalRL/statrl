@@ -100,6 +100,19 @@ class BABA(BatchBanditAgent):
     .. [1] Jin, T., Tang, J., Xu, P., Huang, K., Xiao, X. and Gu, Q.
            "Almost optimal anytime algorithm for batched multi-armed bandits."
            *International Conference on Machine Learning (ICML)*, 2021.
+
+    Examples
+    --------
+    >>> from statrl.settings.bandits.stochastic.anytime.envs.parametric import BernoulliBandit
+    >>> from statrl.settings.bandits.stochastic.batch.environment import BatchMAB
+    >>> from statrl.settings.bandits.stochastic.batch.interaction import BatchBanditInteraction
+    >>> from statrl.settings.bandits.stochastic.batch.agents.baba_schedule import compute_baba_grid
+    >>> sizes, phases, epochs, epoch_I = compute_baba_grid(2000, 3)
+    >>> env = BatchMAB(BernoulliBandit([0.2, 0.9, 0.5]), batchsize=sizes)
+    >>> agent = BABA(3, phase_labels=phases, epoch_ids=epochs, epoch_I=epoch_I)
+    >>> scores = BatchBanditInteraction().run(env, agent, horizon=len(sizes))
+    >>> round(float(scores[-1]) / sum(sizes), 1)   # mean reward per pull, near the best mean
+    0.9
     """
 
     def __init__(self, nbArms, horizon=100_000, bound=1.0,
@@ -419,6 +432,19 @@ class BABA2(BatchBanditAgent):
     .. [1] Jin, T., Tang, J., Xu, P., Huang, K., Xiao, X. and Gu, Q.
            "Almost optimal anytime algorithm for batched multi-armed bandits."
            *International Conference on Machine Learning (ICML)*, 2021.
+
+    Examples
+    --------
+    >>> from statrl.settings.bandits.stochastic.anytime.envs.parametric import BernoulliBandit
+    >>> from statrl.settings.bandits.stochastic.batch.environment import BatchMAB
+    >>> from statrl.settings.bandits.stochastic.batch.interaction import BatchBanditInteraction
+    >>> from statrl.settings.bandits.stochastic.batch.agents.baba_schedule import compute_baba_grid
+    >>> sizes, phases, epochs, epoch_I = compute_baba_grid(2000, 3)
+    >>> env = BatchMAB(BernoulliBandit([0.2, 0.9, 0.5]), batchsize=sizes)
+    >>> agent = BABA2(3, phase_labels=phases, epoch_ids=epochs, epoch_I=epoch_I)
+    >>> scores = BatchBanditInteraction().run(env, agent, horizon=len(sizes))
+    >>> round(float(scores[-1]) / sum(sizes), 1)   # mean reward per pull, near the best mean
+    0.9
     """
 
     def __init__(self, nbArms, horizon=100_000, bound=1.0,

@@ -1,6 +1,6 @@
 """Top-Two Thompson Sampling for Bernoulli best-arm identification.
 
-Implementation of the TTTS algorithm described by Russo (2016, 2020).
+Implementation of the TTTS algorithm of Russo (2020); see :class:`TopTwoTS`.
 
 The agent maintains independent Beta(1, 1) priors for the Bernoulli
 success probabilities. At each round it samples a posterior leader and,
@@ -21,6 +21,9 @@ from statrl.settings.utils import randmax
 
 class TopTwoTS(BAIBanditAgent):
     """Top-Two Thompson Sampling (TTTS) for Bernoulli bandits.
+
+    TTTS [1]_ allocates samples for best-arm identification. It plays the
+    posterior leader with probability ``beta``, and a challenger otherwise.
 
     Parameters
     ----------
@@ -44,6 +47,21 @@ class TopTwoTS(BAIBanditAgent):
     posterior samples are drawn until their maximizing arm differs from
     the initially sampled leader. This avoids explicitly computing the
     posterior probability that each arm is optimal.
+
+    References
+    ----------
+    .. [1] Russo, D. "Simple Bayesian algorithms for best-arm
+           identification." *Operations Research*, 68(6):1625-1647, 2020.
+
+    Examples
+    --------
+    >>> from statrl.settings.bandits.stochastic.anytime.envs.parametric import BernoulliBandit
+    >>> from statrl.settings.bandits.stochastic.bestarmidentification.interaction import BAIInteraction
+    >>> env = BernoulliBandit([0.3, 0.7])
+    >>> agent = TopTwoTS(env.number_arms)
+    >>> scores = BAIInteraction().run(env, agent, horizon=10)
+    >>> scores.shape                          # one 0/1 score per round
+    (10,)
     """
 
     def __init__(self, nbArms, beta=0.5, name="TopTwoTS", seed=1):

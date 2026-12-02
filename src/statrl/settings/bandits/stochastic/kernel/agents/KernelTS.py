@@ -256,7 +256,7 @@ class KernelTSKnownVariance(_KernelTSBase):
     """
     Kernel Thompson Sampling with known noise variance.
 
-    Durand, Maillard & Pineau (2018), Algorithm 1, oracle setting.
+    Algorithm 1 of [1]_, oracle setting.
 
     Parameters
     ----------
@@ -274,6 +274,26 @@ class KernelTSKnownVariance(_KernelTSBase):
 
     seed:
         Random seed for Thompson sampling.
+
+    References
+    ----------
+    .. [1] Durand, A., Maillard, O.-A. and Pineau, J. "Streaming kernel
+           regression with provably adaptive mean, variance, and
+           regularization." *Journal of Machine Learning Research*,
+           19(17):1-34, 2018.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from statrl.settings.bandits.stochastic.kernel.environment import KernelBanditEnv
+    >>> from statrl.settings.bandits.stochastic.kernel.envs.kernels import RBFKernel
+    >>> from statrl.settings.bandits.stochastic.kernel.interaction import KernelBanditInteraction
+    >>> arms = np.linspace(0, 1, 20).reshape(-1, 1)
+    >>> env = KernelBanditEnv(arm_features=arms, kernel=RBFKernel(), noise_std=0.1)
+    >>> agent = KernelTSKnownVariance(env, sigma=0.1)
+    >>> scores = KernelBanditInteraction().run(env, agent, horizon=30)
+    >>> scores.shape
+    (30,)
     """
 
     def __init__(
@@ -351,9 +371,8 @@ class KernelTSUnknownVariance(_KernelTSBase):
     Kernel Thompson Sampling with unknown noise variance and
     adaptive variance estimation.
 
-    Implements the adaptive regularization scheme of
-    Durand, Maillard & Pineau (2018), Algorithm 1 together
-    with Theorem 3 / Corollary 1.
+    Implements the adaptive regularization scheme of [1]_: Algorithm 1
+    together with Theorem 3 / Corollary 1.
 
     Parameters
     ----------
@@ -377,6 +396,26 @@ class KernelTSUnknownVariance(_KernelTSBase):
 
     seed:
         Random seed for Thompson sampling.
+
+    References
+    ----------
+    .. [1] Durand, A., Maillard, O.-A. and Pineau, J. "Streaming kernel
+           regression with provably adaptive mean, variance, and
+           regularization." *Journal of Machine Learning Research*,
+           19(17):1-34, 2018.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from statrl.settings.bandits.stochastic.kernel.environment import KernelBanditEnv
+    >>> from statrl.settings.bandits.stochastic.kernel.envs.kernels import RBFKernel
+    >>> from statrl.settings.bandits.stochastic.kernel.interaction import KernelBanditInteraction
+    >>> arms = np.linspace(0, 1, 20).reshape(-1, 1)
+    >>> env = KernelBanditEnv(arm_features=arms, kernel=RBFKernel(), noise_std=0.1)
+    >>> agent = KernelTSUnknownVariance(env)
+    >>> scores = KernelBanditInteraction().run(env, agent, horizon=30)
+    >>> scores.shape
+    (30,)
     """
 
     def __init__(

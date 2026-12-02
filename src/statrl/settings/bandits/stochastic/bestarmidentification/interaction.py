@@ -20,13 +20,12 @@ class BAIInteraction(Interaction):
 
     Examples
     --------
-    # TODO: update the example.
-    #>>> from statrl.settings.bandits.stochastic.anytime.envs.parametric import BernoulliBandit
-    #>>> from statrl.settings.bandits.stochastic.anytime.agents.TopTwoTS import TopTwoTS
-    #>>> env = BernoulliBandit([0.2, 0.9, 0.5])
-    #>>> scores = BAIInteraction().run(env, TopTwoTS(env.number_arms), horizon=100)
-    #>>> scores.shape
-    (100,)
+    >>> from statrl.settings.bandits.stochastic.anytime.envs.parametric import BernoulliBandit
+    >>> from statrl.settings.bandits.stochastic.bestarmidentification.agents.TopTwoTS import TopTwoTS
+    >>> env = BernoulliBandit([0.3, 0.7])
+    >>> scores = BAIInteraction().run(env, TopTwoTS(env.number_arms), horizon=10)
+    >>> scores.shape
+    (10,)
     """
 
     def run(self, env: StochasticBanditEnv, learner: BAIBanditAgent, horizon: int) -> np.ndarray:
