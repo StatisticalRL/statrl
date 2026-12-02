@@ -23,6 +23,21 @@ The same checks run in CI. Run them before opening a pull request:
    sphinx-build -b html -W --keep-going docs/source docs/_build/html
    sphinx-build -b doctest docs/source docs/_build/doctest
 
+Documentation versions
+----------------------
+
+The site keeps one folder per version on the ``gh-pages`` branch:
+
+- ``dev/`` holds the docs of ``main``. CI rebuilds it on each push to ``main``.
+- ``<release>/`` holds the docs of a release, for example ``1.260918/``. CI
+  builds it once, when the tag ``v1.260918`` is pushed.
+- ``stable/`` is a copy of the newest release. The site root redirects there.
+
+``docs/update_site.py`` adds a build to the site and rewrites ``switcher.json``,
+the list behind the version dropdown. The ``DOCS_VERSION`` environment variable
+tells a build which entry it is (``dev`` by default). To add the docs of a past
+release, run the *Documentation* workflow by hand with its tag.
+
 Adding a setting
 ----------------
 
