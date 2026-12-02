@@ -1,0 +1,219 @@
+
+name: Scientific Contribution
+description: Submit a scientific paper and propose an algorithm for implementation in StatRL.
+title: "[Contribution] Please Provide A Meaningful Title"
+labels: ["scientific-proposal", "enhancement"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Contribute a scientific algorithm to StatRL
+
+        Thank you for contributing to StatRL!
+
+        Please provide a reference to the scientific paper below. You can also
+        attach the PDF to the issue after submitting the form, or provide an
+        accessible DOI, arXiv, or publisher link.
+
+        An associated code repository is welcome but optional. You do not need
+        to implement the algorithm yourself.
+
+  - type: input
+    id: paper_reference
+    attributes:
+      label: Article reference
+      description: Paper title and DOI, arXiv URL, publisher URL, or other stable reference.
+      placeholder: "Title; https://arxiv.org/abs/..."
+    validations:
+      required: true
+
+  - type: input
+    id: code_repository
+    attributes:
+      label: Optional code repository
+      description: Link to an implementation associated with the paper, if one exists.
+      placeholder: "https://github.com/..."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: contribution_type
+    attributes:
+      label: Main contribution
+      description: What should primarily be considered for implementation?
+      options:
+        - An algorithm
+        - A new setting / problem class
+        - An environment / simulator
+        - An interaction / feedback protocol
+        - A benchmark / evaluation procedure
+        - Several of the above
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: setting_summary
+    attributes:
+      label: Setting and algorithm summary
+      description: Briefly explain the problem and the algorithm. A few sentences are sufficient; the paper will be the main source.
+      placeholder: |
+        - What is the decision problem?
+        - What are the main assumptions (rewards, observations, feedback, constraints, horizon...)?
+        - What does the algorithm aim to achieve?
+        - What is the main idea behind the algorithm?
+    validations:
+      required: true
+
+  - type: textarea
+    id: statrl_context
+    attributes:
+      label: Additional context for StatRL (optional)
+      description: If you know the relevant StatRL setting or have suggestions about where this contribution belongs, describe them here.
+      placeholder: |
+        - Possible existing StatRL setting:
+        - Possible new setting:
+        - Algorithms or environments to compare against:
+        - Other useful remarks:
+    validations:
+      required: false
+
+  - type: dropdown
+    id: implementation_interest
+    attributes:
+      label: Would you like to participate in the implementation?
+      options:
+        - I am only suggesting the contribution
+        - I can help clarify the paper or setting
+        - I can help implement or test the algorithm
+        - I already have an implementation to contribute
+    validations:
+      required: false
+
+  # IMPORTANT:
+  # This is deliberately a textarea with a pre-filled value.
+  # Its contents are included in the issue body after submission.
+  # Do not replace it with a markdown element.
+
+  - type: textarea
+    id: ai_workflow
+    attributes:
+      label: AI implementation workflow
+      description: |
+        These instructions are included in the created issue.
+        Please keep them in place so that they remain available to the
+        AI agent or developer working on this contribution.
+      value: |
+        ## AI-assisted implementation workflow
+
+        This issue is the starting point for analysing and potentially
+        implementing the scientific contribution in StatRL.
+
+        The following workflow should be followed in order. In particular,
+        do not start writing code before understanding the mathematical
+        problem and identifying the appropriate StatRL setting.
+
+        ### 1. Analyse the scientific paper
+
+        - Read the paper PDF attached to this issue, together with relevant
+          appendices or supplementary material.
+        - Identify the precise problem, objective, assumptions, feedback model,
+          horizon, constraints, and performance criteria.
+        - Extract the proposed algorithm: inputs, outputs, update rules,
+          parameters, and initialization.
+        - Identify the theoretical guarantees and the conditions under which
+          they hold.
+        - Use any linked code repository as a reference, not as a substitute
+          for understanding the paper.
+        - Clearly distinguish statements made by the paper from implementation
+          choices or interpretations.
+
+        ### 2. Identify the appropriate StatRL setting
+
+        - Inspect the existing StatRL settings and identify the closest
+          mathematical match for the problem.
+        - If an existing setting is appropriate, use its API, abstractions,
+          and conventions.
+        - If no existing setting is appropriate, explain why and propose
+          where a new setting should fit in the StatRL hierarchy.
+        - Distinguish carefully between a new algorithm, a new environment,
+          a new interaction protocol, and a genuinely new setting.
+        - Before implementing a new setting or making architectural changes,
+          present the analysis and proposed plan for maintainer review.
+
+        ### 3. Implement the algorithm
+
+        - Implement the algorithm as a Python agent in the appropriate setting,
+          following the actual agent module, API, and coding conventions used
+          there.
+        - Keep the implementation faithful to the paper's algorithm and
+          assumptions.
+        - Document classes, methods, parameters, and non-obvious mathematical
+          steps.
+        - Use clear names and type annotations where consistent with the
+          surrounding code.
+        - Do not silently substitute a different algorithmic variant.
+          Explicitly document any necessary deviation or unresolved ambiguity.
+
+        ### 4. Document the algorithm
+
+        - Add a Markdown documentation page in the appropriate location.
+        - Explain the problem setting, assumptions, mathematical principle,
+          update rules, parameters, and theoretical guarantees.
+        - Include the complete paper reference and a link to the paper
+          or to this issue where the PDF is attached.
+        - State implementation choices, simplifications, and deviations
+          explicitly.
+
+        ### 5. Register the agent
+
+        - Add the required entry or entries to the relevant agents.yaml.
+        - Ensure that class names, import paths, parameters, defaults, and
+          names match the implementation and the setting's loading conventions.
+        - Check that the agent can be loaded through the standard StatRL
+          interface.
+
+        ### 6. Add tests and comparisons
+
+        - Update the relevant _test.py file, or add tests in the location
+          used by that setting.
+        - Test instantiation, loading, and execution through the StatRL API.
+        - Check basic reproducibility and relevant edge cases.
+        - Compare the new agent with relevant existing agents on a small,
+          representative selection of environments.
+        - Make environments, parameters, random seeds, metrics, and comparison
+          conditions explicit.
+        - Avoid claiming that a comparison is meaningful if the algorithms
+          are not evaluated under compatible assumptions.
+
+        ### 7. Run and report
+
+        - Run the relevant tests and experiments when the execution
+          environment permits.
+        - If execution is unavailable, provide exact commands for a
+          maintainer to run.
+        - Report test and experiment results, errors, limitations, and
+          unverified claims.
+        - Never claim that code has been executed or validated unless
+          it actually has.
+
+        ### Expected deliverables
+
+        - [ ] Scientific analysis identifying the algorithm and its assumptions.
+        - [ ] Identification of the existing StatRL setting, or a proposal
+              for a new one.
+        - [ ] Documented Python agent implementation in agents/[Name of Agent].py file
+        - [ ] Markdown documentation describing the algorithm and citing
+              the paper in agents/[Name of Agent].md
+        - [ ] Corresponding agents.yaml entry or entries (offering different parameter configurations)
+        - [ ] Update tests in _test.py or the appropriate test location.
+        - [ ] Reproducible comparisons with relevant existing agents.
+        - [ ] A concise report of execution results and remaining issues.
+
+        The issue is the starting point for this workflow, not an instruction
+        to implement blindly. If the paper is ambiguous, the setting does not
+        exist, or architectural changes are required, document the analysis
+        and ask for maintainer feedback before proceeding.
+    validations:
+      required: true

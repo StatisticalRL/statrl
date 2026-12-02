@@ -4,6 +4,11 @@ from statrl.settings.markovdecisionprocess.discrete_nostructure.agents._Oracle i
 from statrl.settings.markovdecisionprocess.discrete_nostructure.interaction import MDPInteraction
 from statrl.experiments.massiveruns import runLargeMulticoreExperiment
 
+from pathlib import Path
+from statrl.settings.markovdecisionprocess.discrete_nostructure.occupancy import (
+    policy_transition_matrix, cesaro_averages, occupancy_distributions,
+)
+from statrl.settings.markovdecisionprocess.discrete_nostructure.renderers.occupancyRenderer import OccupancyHTMLRenderer
 
 def test_render() -> None:
 
@@ -75,9 +80,32 @@ def test_massive() -> None:
     runLargeMulticoreExperiment(env,agents,oracle, interaction,timeHorizon=1000,  nbReplicates=50)
 
 
+def test_occupancy_render(output_dir="renderings"):
+    from statrl.settings.markovdecisionprocess.discrete_nostructure.agents._Oracle import Opti_controller
+    env = RiverSwim(6)
+    env.displayname = "RiverSwim — Cesaro occupancy"
+    oracle = Opti_controller(env)
+
+    P_pi = policy_transition_matrix(env, oracle)
+    matrices = cesaro_averages(P_pi, [2**k for k in range(11)])
+    distributions = occupancy_distributions(env.isd, matrices)
+
+    assert P_pi.shape == (env.nS, env.nS)
+    assert all(abs(C.sum(axis=1) - 1).max() < 1e-8 for C in matrices.values())
+    assert all(abs(d.sum() - 1) < 1e-8 for d in distributions.values())
+
+    path = OccupancyHTMLRenderer(
+        output_dir=output_dir,
+        filename="riverswim_occupancy.html",
+    ).render(env, oracle)
+    print(f"Occupancy visualization written to: {Path(path).resolve()}")
+    return path
+
+
 if __name__ == "__main__":
-    #test_render()
-    #test_run()
-    #test_load()
+    test_render()
+    test_run()
+    test_load()
     test_algos()
     test_massive()
+    test_occupancy_render()
