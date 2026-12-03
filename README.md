@@ -4,7 +4,7 @@
 [![Lint](https://github.com/StatisticalRL/statrl/actions/workflows/lint.yml/badge.svg)](https://github.com/StatisticalRL/statrl/actions/workflows/lint.yml)
 [![Documentation](https://github.com/StatisticalRL/statrl/actions/workflows/docs.yml/badge.svg)](https://github.com/StatisticalRL/statrl/actions/workflows/docs.yml)
 [![codecov](https://codecov.io/gh/StatisticalRL/statrl/branch/main/graph/badge.svg)](https://codecov.io/gh/StatisticalRL/statrl)
-[![Python](https://img.shields.io/badge/python-3.14%2B-blue)](pyproject.toml)
+[![Python](https://img.shields.io/badge/python-3.12%2B-blue)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 The Statistical Reinforcement Learning Toolkit is a research library organised as a
@@ -14,7 +14,7 @@ taxonomy of *settings*, each with a matching environment, agent, and interaction
 
 ## Install
 
-Requires Python 3.14+. 
+Requires Python 3.12+.
 
 ```bash
 pip install statrl
