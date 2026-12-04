@@ -63,8 +63,8 @@ def runLargeMulticoreExperiment(env: Any, agents: list[Any], oracle: Any, intera
     --------
     >>> from statrl.settings.bandits.stochastic.anytime.envs.parametric import BernoulliBandit
     >>> from statrl.settings.bandits.stochastic.anytime.agents.IMED import IMED
-    >>> from statrl.settings.bandits.stochastic.anytime.agents._Oracle import Oracle
-    >>> from statrl.settings.bandits.stochastic.anytime.agents._Random import Random
+    >>> from statrl.settings.bandits.stochastic.anytime.agents.Oracle import Oracle
+    >>> from statrl.settings.bandits.stochastic.anytime.agents.Random import Random
     >>> from statrl.settings.bandits.stochastic.anytime.interaction import BanditInteraction
     >>> from statrl.settings.utils import klBern
     >>> env = BernoulliBandit([0.2, 0.9, 0.5])              # doctest: +SKIP
