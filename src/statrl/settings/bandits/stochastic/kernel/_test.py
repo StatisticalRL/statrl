@@ -29,6 +29,7 @@ def test_massive() -> None:
     from statrl.settings.bandits.stochastic.kernel.agents.KernelTS import KernelTSUnknownVariance
 
     from statrl.experiments.utils import load, make
+    settings_dir = Path(__file__).resolve().parent
     envs = load(str(settings_dir / "envs" /"environments.yaml"))
     env = make(envs["rbf_1d_100"])
 

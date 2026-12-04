@@ -39,7 +39,7 @@ def test_algos() -> None:
 
     interaction = BanditInteraction()
 
-    algos = load("agents/agents.yaml")
+    algos = load(str(settings_dir / "agents/agents.yaml"))
     for alg in algos:
         algo = makealgo(algos[alg], env)
         interaction.renderrun(env, algo, 10)

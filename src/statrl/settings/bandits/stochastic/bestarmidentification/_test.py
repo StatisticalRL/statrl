@@ -83,7 +83,8 @@ def test_algos() -> None:
 
     interaction = BAIInteraction()
 
-    algos = load("agents/agents.yaml")
+    settings_dir = Path(__file__).resolve().parent
+    algos = load(str(settings_dir / "agents/agents.yaml"))
     for alg in algos:
         agent = makealgo(algos[alg], env)
         interaction.renderrun(env, agent, horizon=200)
