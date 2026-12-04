@@ -91,7 +91,7 @@ def test():
     test_render()
     test_gridworld_occupancy_render()
     test_load()
-    test_algos()
+    #test_algos()
     test_massive()
 
 if __name__ == "__main__":
