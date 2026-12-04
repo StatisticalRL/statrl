@@ -25,8 +25,8 @@ Agents
    agents.KernelUCB.KernelUCBUnknownVariance
    agents.KernelTS.KernelTSKnownVariance
    agents.KernelTS.KernelTSUnknownVariance
-   agents._Oracle.Oracle
-   agents._Random.Random
+   agents.Oracle.Oracle
+   agents.Random.Random
 
 Kernels and environments
 ------------------------
