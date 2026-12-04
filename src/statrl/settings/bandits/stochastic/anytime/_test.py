@@ -79,10 +79,12 @@ def test_massive() -> None:
     oracle = Oracle(env)
     runLargeMulticoreExperiment(env,agents,oracle, interaction,timeHorizon=1000,  nbReplicates=50)
 
-
-if __name__ == "__main__":
-    test_render()
+def test():
     test_run()
+    test_render()
     test_load()
     test_algos()
     test_massive()
+
+if __name__ == "__main__":
+    test()

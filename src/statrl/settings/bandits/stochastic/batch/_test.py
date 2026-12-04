@@ -64,10 +64,12 @@ def test_massive() -> None:
     runLargeMulticoreExperiment(env,agents,oracle, interaction,timeHorizon=horizon,  nbReplicates=300)
 
 
-
-if __name__ == "__main__":
+def test():
+    test_run()
     #test_render()
-    #test_run()
     #test_load()
     test_algos()
-    #test_massive()
+    test_massive()
+
+if __name__ == "__main__":
+    test()

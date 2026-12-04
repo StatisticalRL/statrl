@@ -84,10 +84,14 @@ def test_gridworld_occupancy_render(output_dir="renderings"):
     return path
 
 
-if __name__ == "__main__":
-    test_render()
+def test():
     test_run()
+    test_render()
+    test_gridworld_occupancy_render()
     test_load()
     test_algos()
     test_massive()
-    test_gridworld_occupancy_render()
+
+if __name__ == "__main__":
+    test()
+
