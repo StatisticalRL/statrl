@@ -10,7 +10,7 @@ authors = [{ name = "Odalric-Ambrym Maillard", email = "odalricambrym.maillard@i
 readme = "README.md"
 license = { text = "MIT" }
 classifiers = ["License :: OSI Approved :: MIT License"]
-requires-python = ">=3.14"
+requires-python = ">=3.12"
 dependencies = [
     "gymnasium>=1.0",
     "numpy>=2.5",
@@ -46,9 +46,7 @@ omit = ["*/_test.py"]
 
 [tool.mypy]
 files = ["src"]
-# Newer numpy stubs use PEP 695 `type` aliases, which need python_version >=
-# 3.12 to parse, even though the package itself still targets
-# requires-python = ">=3.9".
+# Check against the oldest Python in requires-python.
 python_version = "3.12"
 # gymnasium/scipy/joblib lack stubs, so don't error on their missing imports.
 ignore_missing_imports = true
