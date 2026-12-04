@@ -650,10 +650,10 @@ isolating what that increment buys.</p></td>
 <td><p>Five-phase schedule-driven learner. See <a class="reference internal" href="../references.html#jin2021" id="id2"><span>[Jin2021]</span></a>. Requires the
 <code class="docutils literal notranslate"><span class="pre">&quot;baba,&lt;horizon&gt;&quot;</span></code> schedule.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/statrl.settings.bandits.stochastic.batch.agents._Oracle.Oracle.html#statrl.settings.bandits.stochastic.batch.agents._Oracle.Oracle" title="statrl.settings.bandits.stochastic.batch.agents._Oracle.Oracle"><code class="xref py py-class docutils literal notranslate"><span class="pre">Oracle</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/statrl.settings.bandits.stochastic.batch.agents.Oracle.Oracle.html#statrl.settings.bandits.stochastic.batch.agents.Oracle.Oracle" title="statrl.settings.bandits.stochastic.batch.agents.Oracle.Oracle"><code class="xref py py-class docutils literal notranslate"><span class="pre">Oracle</span></code></a></p></td>
 <td><p>Fills every batch with the best arm; the regret reference.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/statrl.settings.bandits.stochastic.batch.agents._Random.Random.html#statrl.settings.bandits.stochastic.batch.agents._Random.Random" title="statrl.settings.bandits.stochastic.batch.agents._Random.Random"><code class="xref py py-class docutils literal notranslate"><span class="pre">Random</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/statrl.settings.bandits.stochastic.batch.agents.Random.Random.html#statrl.settings.bandits.stochastic.batch.agents.Random.Random" title="statrl.settings.bandits.stochastic.batch.agents.Random.Random"><code class="xref py py-class docutils literal notranslate"><span class="pre">Random</span></code></a></p></td>
 <td><p>Uniform exploration; the control whose regret batching does not affect.</p></td>
 </tr>
 </tbody>
@@ -668,7 +668,7 @@ whose support is bounded by construction.</p>
 <section id="a-full-run">
 <h2>A full run<a class="headerlink" href="#a-full-run" title="Link to this heading">#</a></h2>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">statrl.settings.bandits.stochastic.batch.agents.BIMED</span><span class="w"> </span><span class="kn">import</span> <span class="n">BIMED</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">statrl.settings.bandits.stochastic.batch.agents._Oracle</span><span class="w"> </span><span class="kn">import</span> <span class="n">Oracle</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">statrl.settings.bandits.stochastic.batch.agents.Oracle</span><span class="w"> </span><span class="kn">import</span> <span class="n">Oracle</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">statrl.settings.bandits.stochastic.batch.interaction</span><span class="w"> </span><span class="kn">import</span> <span class="n">BatchBanditInteraction</span>
 <span class="gp">&gt;&gt;&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">env</span> <span class="o">=</span> <span class="n">BatchMAB</span><span class="p">(</span><span class="n">BernoulliBandit</span><span class="p">([</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]),</span> <span class="n">batchsize</span><span class="o">=</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>

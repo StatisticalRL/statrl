@@ -500,6 +500,10 @@
     <span class="s2">"environment.py"</span><span class="p">,</span>
     <span class="s2">"interaction.py"</span><span class="p">,</span>
     <span class="s2">"_test.py"</span><span class="p">,</span>
+    <span class="s2">"agents/Oracle.py"</span><span class="p">,</span>
+    <span class="s2">"agents/Random.py"</span><span class="p">,</span>
+    <span class="s2">"agents/agents.yaml"</span><span class="p">,</span>
+    <span class="s2">"envs/environments.yaml"</span>
 <span class="p">]</span>
 
 <span class="n">REQUIRED_DIRS</span> <span class="o">=</span> <span class="p">[</span>
@@ -784,9 +788,9 @@
     <span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="n">results</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"SETTING VALID"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"✓ SETTING VALID"</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"SETTING INVALID"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"✗ SETTING INVALID"</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="nb">all</span><span class="p">(</span><span class="n">results</span><span class="p">)</span></div>
 
@@ -808,7 +812,14 @@
 
     <span class="c1">#validate_setting(sys.argv[1])</span>
 
+    <span class="n">validate_setting</span><span class="p">(</span><span class="s2">"bandits/adversarial/lipschitz"</span><span class="p">)</span>
     <span class="n">validate_setting</span><span class="p">(</span><span class="s2">"bandits/stochastic/anytime"</span><span class="p">)</span>
+    <span class="n">validate_setting</span><span class="p">(</span><span class="s2">"bandits/stochastic/batch"</span><span class="p">)</span>
+    <span class="n">validate_setting</span><span class="p">(</span><span class="s2">"bandits/stochastic/bestarmidentification"</span><span class="p">)</span>
+    <span class="n">validate_setting</span><span class="p">(</span><span class="s2">"bandits/stochastic/kernel"</span><span class="p">)</span>
+    <span class="n">validate_setting</span><span class="p">(</span><span class="s2">"bandits/stochastic/knownhorizon"</span><span class="p">)</span>
+    <span class="n">validate_setting</span><span class="p">(</span><span class="s2">"markovdecisionprocess/discrete_nostructure"</span><span class="p">)</span>
+    <span class="n">validate_setting</span><span class="p">(</span><span class="s2">"markovdecisionprocess/gridworld"</span><span class="p">)</span>
 </pre></div>
 
                 </article>

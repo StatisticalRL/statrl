@@ -1,0 +1,24 @@
+﻿Random
+======
+
+.. currentmodule:: statrl.settings.markovdecisionprocess.discrete_nostructure.agents.Random
+
+.. autoclass:: Random
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~Random.__init__
+      ~Random.play
+      ~Random.reset
+      ~Random.update
+   
+   
+
+   
+   
+   

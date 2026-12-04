@@ -1,0 +1,26 @@
+﻿Opti\_controller
+================
+
+.. currentmodule:: statrl.settings.markovdecisionprocess.discrete_nostructure.agents.Oracle
+
+.. autoclass:: Opti_controller
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~Opti_controller.VI
+      ~Opti_controller.__init__
+      ~Opti_controller.extractRewardsAndTransitions
+      ~Opti_controller.play
+      ~Opti_controller.reset
+      ~Opti_controller.update
+   
+   
+
+   
+   
+   

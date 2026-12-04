@@ -1,0 +1,26 @@
+﻿Random
+======
+
+.. currentmodule:: statrl.settings.bandits.stochastic.bestarmidentification.agents.Random
+
+.. autoclass:: Random
+   :members:
+
+   
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~Random.__init__
+      ~Random.is_done
+      ~Random.recommend_arm
+      ~Random.reset
+      ~Random.select_arm
+      ~Random.update
+   
+   
+
+   
+   
+   

@@ -1,6 +1,0 @@
-﻿build\_opti
-===========
-
-.. currentmodule:: statrl.settings.markovdecisionprocess.discrete_nostructure.agents._Oracle
-
-.. autofunction:: build_opti

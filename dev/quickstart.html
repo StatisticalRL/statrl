@@ -531,7 +531,7 @@
 <p>Regret compares that score against an oracle that always plays the best arm.
 Because the loop accumulates <em>expected</em> rewards, the two scores are directly
 comparable:</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">statrl.settings.bandits.stochastic.anytime.agents._Oracle</span><span class="w"> </span><span class="kn">import</span> <span class="n">Oracle</span>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">statrl.settings.bandits.stochastic.anytime.agents.Oracle</span><span class="w"> </span><span class="kn">import</span> <span class="n">Oracle</span>
 <span class="gp">&gt;&gt;&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">oracle_scores</span> <span class="o">=</span> <span class="n">BanditInteraction</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">env</span><span class="p">,</span> <span class="n">Oracle</span><span class="p">(</span><span class="n">env</span><span class="p">),</span> <span class="n">horizon</span><span class="o">=</span><span class="mi">2000</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">regret</span> <span class="o">=</span> <span class="n">oracle_scores</span> <span class="o">-</span> <span class="n">scores</span>
@@ -540,7 +540,7 @@ comparable:</p>
 </pre></div>
 </div>
 <p>Compare with uniform exploration, whose regret grows linearly:</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">statrl.settings.bandits.stochastic.anytime.agents._Random</span><span class="w"> </span><span class="kn">import</span> <span class="n">Random</span>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">statrl.settings.bandits.stochastic.anytime.agents.Random</span><span class="w"> </span><span class="kn">import</span> <span class="n">Random</span>
 <span class="gp">&gt;&gt;&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">random_scores</span> <span class="o">=</span> <span class="n">BanditInteraction</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">env</span><span class="p">,</span> <span class="n">Random</span><span class="p">(</span><span class="n">env</span><span class="p">),</span> <span class="n">horizon</span><span class="o">=</span><span class="mi">2000</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">((</span><span class="n">oracle_scores</span> <span class="o">-</span> <span class="n">random_scores</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">500</span><span class="p">)</span>

@@ -26,10 +26,10 @@ Agents
    agents.IMED_RL.IMEDRL
    agents.PSRL.PSRL
    agents.UCRL3.UCRL3Lazy
-   agents._Oracle.build_opti
-   agents._Oracle.Opti_controller
-   agents._Oracle.Opti_swimmer
-   agents._Random.Random
+   agents.Oracle.build_opti
+   agents.Oracle.Opti_controller
+   agents.Oracle.Opti_swimmer
+   agents.Random.Random
    agents.Human.Human
    agents.Human.keyboard_waitfor
 

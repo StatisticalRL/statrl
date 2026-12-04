@@ -21,4 +21,4 @@ Agents
    :nosignatures:
 
    agents.TopTwoTS.TopTwoTS
-   agents._Random.Random
+   agents.Random.Random
