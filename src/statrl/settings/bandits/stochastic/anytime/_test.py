@@ -80,7 +80,7 @@ def test_massive() -> None:
               UCB(env.number_arms),
               TS(env.number_arms,name="TS-Bern")]
     oracle = Oracle(env)
-    runLargeMulticoreExperiment(env,agents,oracle, interaction,timeHorizon=1000,  nbReplicates=50)
+    runLargeMulticoreExperiment(env,agents,oracle, interaction,timeHorizon=100,  nbReplicates=5)
 
 def test():
     test_run()

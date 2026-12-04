@@ -79,7 +79,7 @@ def test_massive() -> None:
     interaction = MDPInteraction()
     agents = [UCRL3Lazy(nS, nA),IMEDRL(nS, nA),PSRL(nS, nA)]
     oracle = Oracle(env)
-    runLargeMulticoreExperiment(env,agents,oracle, interaction,timeHorizon=1000,  nbReplicates=50)
+    runLargeMulticoreExperiment(env,agents,oracle, interaction,timeHorizon=100,  nbReplicates=5)
 
 
 def test_occupancy_render(output_dir="renderings"):

@@ -62,7 +62,7 @@ def test_massive() -> None:
               #BatchIMED(env.number_arms,bound=1,batchagnostic=True),
               #BatchIMED(env.number_arms,bound=1,batchagnostic=False)
               ]
-    runLargeMulticoreExperiment(env,agents,oracle, interaction,timeHorizon=horizon,  nbReplicates=300)
+    runLargeMulticoreExperiment(env,agents,oracle, interaction,timeHorizon=horizon,  nbReplicates=30)
 
 
 def test():

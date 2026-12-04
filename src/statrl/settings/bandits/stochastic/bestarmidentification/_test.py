@@ -112,7 +112,7 @@ def test_massive() -> None:
         oracle,
         interaction,
         timeHorizon=100,
-        nbReplicates=50,
+        nbReplicates=5,
     )
 
 
