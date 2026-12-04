@@ -3,7 +3,7 @@ from statrl.settings.bandits.stochastic.anytime.agents.Random import Random
 from statrl.settings.bandits.stochastic.anytime.agents.Oracle import Oracle
 from statrl.settings.bandits.stochastic.anytime.interaction import BanditInteraction
 from statrl.experiments.massiveruns import runLargeMulticoreExperiment
-
+from pathlib import Path
 
 def test_render() -> None:
 
@@ -21,7 +21,8 @@ def test_render() -> None:
 def test_load() -> None:
 
     from statrl.experiments.utils import load, make
-    envs = load("envs/environments.yaml")
+    settings_dir = Path(__file__).resolve().parent
+    envs = load(str(settings_dir / "envs" /"environments.yaml"))
     env = make(envs["bernoulli_hard"])
 
     random = Random(env)
@@ -32,7 +33,8 @@ def test_load() -> None:
 def test_algos() -> None:
 
     from statrl.experiments.utils import load, make,makealgo
-    envs = load("envs/environments.yaml")
+    settings_dir = Path(__file__).resolve().parent
+    envs = load(str(settings_dir / "envs" /"environments.yaml"))
     env = make(envs["bernoulli_hard"])
 
     interaction = BanditInteraction()
@@ -67,7 +69,8 @@ def test_massive() -> None:
 
 
     from statrl.experiments.utils import load, make
-    envs = load("envs/environments.yaml")
+    settings_dir = Path(__file__).resolve().parent
+    envs = load(str(settings_dir / "envs" /"environments.yaml"))
     env = make(envs["bernoulli_simple"])
 
     interaction = BanditInteraction()

@@ -3,12 +3,14 @@ from statrl.settings.bandits.stochastic.kernel.agents.Random import Random
 from statrl.settings.bandits.stochastic.kernel.agents.Oracle import Oracle
 from statrl.settings.bandits.stochastic.kernel.interaction import KernelBanditInteraction
 from statrl.experiments.massiveruns import runLargeMulticoreExperiment
-
+from pathlib import Path
 
 def test_load() -> None:
 
     from statrl.experiments.utils import load, make
-    envs = load("envs/environments.yaml")
+
+    settings_dir = Path(__file__).resolve().parent
+    envs = load(str(settings_dir / "envs" /"environments.yaml"))
     #env = make(envs["rbf_1d_100"])
     env = make(envs["rbf_2d_20"])
 
@@ -27,7 +29,7 @@ def test_massive() -> None:
     from statrl.settings.bandits.stochastic.kernel.agents.KernelTS import KernelTSUnknownVariance
 
     from statrl.experiments.utils import load, make
-    envs = load("envs/environments.yaml")
+    envs = load(str(settings_dir / "envs" /"environments.yaml"))
     env = make(envs["rbf_1d_100"])
 
     interaction = KernelBanditInteraction()

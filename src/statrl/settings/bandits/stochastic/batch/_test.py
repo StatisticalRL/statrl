@@ -5,7 +5,7 @@ from statrl.settings.bandits.stochastic.batch.interaction import BatchBanditInte
 
 from statrl.experiments.massiveruns import runLargeMulticoreExperiment
 
-
+from pathlib import Path
 
 
 def test_run() -> None:
@@ -29,7 +29,8 @@ def test_run() -> None:
 def test_algos() -> None:
 
     from statrl.experiments.utils import load, make,makealgo
-    envs = load("envs/environments.yaml")
+    settings_dir = Path(__file__).resolve().parent
+    envs = load(str(settings_dir / "envs" /"environments.yaml"))
     env = make(envs["bern-quadratic6"])
 
     interaction = BatchBanditInteraction()

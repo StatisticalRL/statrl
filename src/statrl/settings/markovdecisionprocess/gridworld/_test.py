@@ -21,7 +21,8 @@ def test_render() -> None:
 def test_load() -> None:
 
     from statrl.experiments.utils import load, make
-    envs = load("envs/environments.yaml")
+    settings_dir = Path(__file__).resolve().parent
+    envs = load(str(settings_dir / "envs" /"environments.yaml"))
     env = make(envs["grid-random-88"])
 
     random = Random(env)
@@ -46,7 +47,8 @@ def test_run() -> None:
 def test_algos() -> None:
 
     from statrl.experiments.utils import load, make,makealgo
-    envs = load("envs/environments.yaml")
+    settings_dir = Path(__file__).resolve().parent
+    envs = load(str(settings_dir / "envs" /"environments.yaml"))
     env = make(envs["grid-random-88"])
 
     interaction = MDPInteraction()
