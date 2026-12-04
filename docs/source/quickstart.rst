@@ -45,7 +45,7 @@ comparable:
 
 .. doctest::
 
-   >>> from statrl.settings.bandits.stochastic.anytime.agents._Oracle import Oracle
+   >>> from statrl.settings.bandits.stochastic.anytime.agents.Oracle import Oracle
    >>>
    >>> oracle_scores = BanditInteraction().run(env, Oracle(env), horizon=2000)
    >>> regret = oracle_scores - scores
@@ -56,7 +56,7 @@ Compare with uniform exploration, whose regret grows linearly:
 
 .. doctest::
 
-   >>> from statrl.settings.bandits.stochastic.anytime.agents._Random import Random
+   >>> from statrl.settings.bandits.stochastic.anytime.agents.Random import Random
    >>>
    >>> random_scores = BanditInteraction().run(env, Random(env), horizon=2000)
    >>> bool((oracle_scores - random_scores)[-1] > 500)
