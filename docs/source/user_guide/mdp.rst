@@ -95,7 +95,7 @@ Shipped agents
    * - :class:`~statrl.settings.markovdecisionprocess.discrete_nostructure.agents.Oracle.Opti_controller`
      - Solves the true MDP by value iteration; the regret reference. Build it
        with :func:`~statrl.settings.markovdecisionprocess.discrete_nostructure.agents.Oracle.build_opti`.
-   * - :class:`~statrl.settings.markovdecisionprocess.discrete_nostructure.agents._Random.Random`
+   * - :class:`~statrl.settings.markovdecisionprocess.discrete_nostructure.agents.Random.Random`
      - Uniform exploration. On RiverSwim it essentially never reaches the far
        state, which is the point of the benchmark.
    * - :class:`~statrl.settings.markovdecisionprocess.discrete_nostructure.agents.Human.Human`
