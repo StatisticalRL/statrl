@@ -1,3 +1,16 @@
 
 blank_issues_enabled: true
-contact_links: []
+
+contact_links:
+  - name: MARLRL group website
+    url: https://marlelgroup.github.io/
+    about: Learn more about the MARLRL community and its activities.
+  - name: StatRL library website
+    url: https://statisticalrl.github.io/
+    about: Learn more about the StatRL library and its activities.
+  - name: SEQUOIA XS group website
+    url: https://sequoia-experimental-sciences-group.github.io/
+    about: Learn more about the SEQUOIA community and its activities.
+  - name: RL for Experimental Sciences workshop
+    url: https://rl-experimental-sciences-workshop.github.io/
+    about: Learn about the RL4XS workshop and the community research agenda.
