@@ -17,7 +17,6 @@ from statrl.settings.markovdecisionprocess.gridworld.environment import Discrete
 #from gym.src.toy_text import discrete
 #import src.MDPs_discrete.gymWrapper
 from gymnasium import spaces
-from gymnasium.utils import seeding
 #import string
 from statrl.settings.utils import categorical_sample, Dirac
 
@@ -669,45 +668,6 @@ class GridWorld(DiscreteMDP):
         self.last = (s, a,r)
 
         return s, r, d,False, {"mean":m}
-
-    def seed(self, seed=None):
-        """Reseed the environment's generator.
-
-        Parameters
-        ----------
-        seed : int, optional
-            Seed to use. ``None`` draws a fresh one.
-
-        Returns
-        -------
-        list of int
-            The seed actually used, in a one-element list.
-        """
-        self.np_random, seed = seeding.np_random(seed)
-        return [seed]
-
-    def reset(self, seed=None, options=None):
-        """Start a new episode by drawing a state from the initial distribution.
-
-        Parameters
-        ----------
-        seed : int, optional
-            Seed for the environment's generator.
-        options : dict, optional
-            Unused; accepted for :class:`gymnasium.Env` compatibility.
-
-        Returns
-        -------
-        state : int
-            The initial state.
-        info : dict
-            ``{"mean": 0}``.
-        """
-        super().reset(seed=seed, options=options)
-        self.np_random, seed = seeding.np_random(seed)
-        self.s = categorical_sample(self.isd, self.np_random)
-        self.last = (self.s,None, 0.)
-        return self.s, {"mean":0}
 
     def makeGoalStates(self, nb):
         """Place ``nb`` goal cells at random among the non-wall cells.
